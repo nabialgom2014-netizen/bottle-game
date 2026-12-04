@@ -2,95 +2,338 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6a1b9a">
 <title>Bottle Challenge</title>
 <style>
+#helpContent{ max-width:420px !important; }
+#helpModal h2{ font-size:28px !important; }
+.helpCard{ padding:16px !important; }
+.helpCard h3{ font-size:23px !important; line-height:1.6 !important; margin-bottom:8px !important; }
+.helpCard p{ font-size:21px !important; line-height:1.9 !important; }
+#helpClose{ font-size:22px !important; padding:14px 28px !important; }
+#helpZoomCard h3{ font-size:27px !important; line-height:1.6 !important; }
+#helpZoomCard p{ font-size:24px !important; line-height:1.9 !important; }
 *{box-sizing:border-box}
-body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden;font-family:Arial}
-#game{position:relative;width:420px;height:740px;max-width:100vw;max-height:100vh;overflow:hidden;background-image:url('main-game-screen.png');background-size:100% 100%;background-repeat:no-repeat;cursor:pointer;flex-shrink:0;display:none}
-#game.windyRoom{background-image:url('main-game-screen-windy.png');background-size:100% 100%}
-#startScreen{position:relative;width:420px;height:740px;max-width:100vw;max-height:100vh;background:linear-gradient(180deg,#1a1a2e,#16213e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:hidden;z-index:100}
-#startScreen h1{font-size:38px;margin:5px 0;color:#ffd700;text-shadow:3px 3px 0 #000}
-#startScreen p{opacity:.9;font-size:15px}
-#startScreen input,#startScreen select{width:100%;max-width:300px;padding:13px;border-radius:12px;border:2px solid #fff;font-size:16px;margin:8px 0;text-align:center;outline:none;position:relative;z-index:101}
-#startBtn{width:100%;max-width:300px;padding:14px;background:#22c55e;color:#fff;border:none;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #15803d;position:relative;z-index:102;pointer-events:auto;touch-action:manipulation}
+body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;background:#0f172a;display:block}
+#game{position:relative;width:100vw;max-width:100vw;height:100dvh;overflow:hidden;background-image:url('main-game-screen.png');background-size:cover;background-position:center;background-repeat:no-repeat;flex-shrink:0;border-radius:0;margin:0}
+#game.windyRoom{background-image:url('main-game-screen-windy.png');background-size:cover;background-position:center;background-repeat:no-repeat}
+#game.room2140{background-image:url('main-game-screen-21-40.png');background-size:cover;background-position:center;background-repeat:no-repeat}
+#startScreen{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:48px 16px 32px 16px;box-sizing:border-box;text-align:center;background:transparent}
+#startScreen input,#startScreen select,#startScreen button{width:92%;max-width:420px;margin-left:auto;margin-right:auto;display:block}
+#startScreen h1{font-size:48px;margin:0;color:#ffd700;text-shadow:3px 3px 0 #000}
+#startScreen p{opacity:.9;font-size:15px;color:#ffffff;margin:5px 0}
+#startScreen input,#startScreen select{width:90%;max-width:380px;padding:16px 12px;border-radius:12px;border:2px solid #fff;font-size:16px}
+#startBtn{width:90%;max-width:380px;padding:16px;background:#22c55e;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold}
+#levelsBtn{width:90%;max-width:380px;padding:16px;background:#8b5cf6;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold}
+#achBtn{width:90%;max-width:380px;padding:16px;background:#f59e0b;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold}
+#helpBtn{width:90%;max-width:380px;padding:16px;background:#0ea5e4;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold}
+#homeExitBtn{width:90%;max-width:380px;padding:16px;background:#f44444;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold}
 #topBar{position:absolute;top:0;left:0;right:0;background:rgba(0,0,0,.75);color:#fff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;z-index:20;font-size:13px}
 #hearts{font-size:18px;letter-spacing:2px}
-#hand{position:absolute;bottom:36%;left:-10px;width:280px;z-index:6;mix-blend-mode:multiply}
-#bottle{position:absolute;display:none;width:95px;height:135px;object-fit:contain;z-index:7;left:50%;transform:translateX(-50%);bottom:320px;will-change:left,bottom,transform;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));mix-blend-mode:multiply}
-#broken{position:absolute;display:none;width:160px;z-index:8;left:50%;transform:translateX(-50%);bottom:135px}
+#playerNameTop{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffd700;font-size:13px}
+#exitBtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid #fff;border-radius:20px;padding:4px 10px;cursor:pointer;font-size:13px;font-weight:bold}
+#hand{position:absolute;bottom:36%;left:-90px;width:auto !important;height:500px !important;max-width:none !important;max-height:none !important;z-index:6;background:transparent !important}
+#bottle{position:absolute;display:none;width:95px;height:135px;object-fit:contain;z-index:7;left:50%;transform:translateX(-50%);bottom:320px;will-change:left,bottom,transform;filter:contrast(1.15) saturate(1.35) brightness(1.08) drop-shadow(0 4px 4px rgba(0,0,0,.4));background:transparent !important}
+#broken{position:absolute;display:none;width:160px;z-index:8;left:50%;transform:translateX(-50%);bottom:135px;filter:contrast(1.15) saturate(1.35) brightness(1.08);background:transparent !important}
 #roomWindow{position:absolute;top:52px;right:12px;width:110px;height:110px;background:#aee7ff;border:4px solid #fff;border-radius:10px;z-index:5;display:none;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #roomWindow:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff}
 #roomWindow:after{content:'';position:absolute;top:50%;left:0;right:0;height:3px;background:#fff}
 .windLine{position:absolute;left:-30px;height:3px;background:rgba(255,255,255,.9);border-radius:3px;animation:windMove 1.2s linear infinite}
 @keyframes windMove{to{transform:translateX(180px)}}
 #tableTint{position:absolute;left:0;right:0;bottom:100px;height:160px;background:linear-gradient(180deg,rgba(56,189,248,.0),rgba(56,189,248,.25));z-index:4;display:none;pointer-events:none}
-#powerWrap{position:absolute;bottom:14px;left:7.5%;right:7.5%;height:39px;z-index:10;border:3px solid #fff;border-radius:25px;overflow:hidden;background:linear-gradient(to right,#06b6d4 0%,#06b6d4 5%,#3b82f6 5%,#3b82f6 10%,#8b5cf6 10%,#8b5cf6 15%,#ec4899 15%,#ec4899 20%,#7c3aed 20%,#7c3aed 25%,#e11d48 25%,#e11d48 32%,#f97316 32%,#f97316 39%,#eab308 39%,#eab308 46%,#22c55e 46%,#22c55e 54%,#eab308 54%,#eab308 61%,#f97316 61%,#f97316 68%,#e11d48 68%,#e11d48 75%,#7c3aed 75%,#7c3aed 80%,#ec4899 80%,#ec4899 85%,#8b5cf6 85%,#8b5cf6 90%,#3b82f6 90%,#3b82f6 95%,#06b6d4 95%,#06b6d4 100%);box-shadow:0 3px 10px rgba(0,0,0,.6)}
+#powerWrap{position:absolute;bottom:14px;left:7.5%;right:7.5%;height:25px;z-index:10;border:3px solid #fff;border-radius:25px;overflow:hidden;background:linear-gradient(to right,#000000 0%,#000000 8%,#5C3317 8%,#5C3317 15%,#3b82f6 5%,#3b82f6 10%,#8b5cf6 10%,#8b5cf6 15%,#ec4899 15%,#ec4899 20%,#7c3aed 20%,#7c3aed 25%,#e11d48 25%,#e11d48 32%,#f97316 32%,#f97316 39%,#eab308 39%,#eab308 46%,#22c55e 46%,#22c55e 54%,#eab308 54%,#eab308 61%,#f97316 61%,#f97316 68%,#e11d48 68%,#e11d48 75%,#7c3aed 75%,#7c3aed 80%,#ec4899 80%,#ec4899 85%,#8b5cf6 85%,#8b5cf6 90%,#3b82f6 90%,#5C3317 92%,#5C3317 96%,#000000 92%,#000000 100%);box-shadow:0 3px 10px rgba(0,0,0,.6)}
 #greenZone{position:absolute;top:0;bottom:0;background:rgba(34,197,94,.95);border-left:3px solid #fff;border-right:3px solid #fff;z-index:1;transition:left .3s,width .3s}
 #needle{position:absolute;bottom:55px;left:50%;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:20px solid #fff;transform:translateX(-50%);z-index:11;filter:drop-shadow(0 3px 3px #000)}
-#windCircle{position:absolute;bottom:88px;left:7.5%;width:52px;height:52px;background:#fff;border-radius:50%;border:3px solid #fff;z-index:20;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);text-align:center}
+#windCircle{position:absolute;bottom:90px;left:7.5%;width:150px;height:150px;background:#fff;border-radius:50%;border:3px solid #fff;z-index:20;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);text-align:center}
 #windCircle .ring1{position:absolute;inset:8px;border:1.2px solid #cbd5e1;border-radius:50%}
 #windCircle .ring2{position:absolute;inset:14px;border:1.2px solid #e2e8f0;border-radius:50%}
-#windArrowIcon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;line-height:1;transition:transform .4s;z-index:2}
-#windNum{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#ffd700;padding:2px 8px;border-radius:12px;font-weight:bold;font-size:12px;white-space:nowrap;border:1px solid #ffd700}
-#windWrap{position:absolute;bottom:60px;left:7.5%;right:7.5%;height:18px;z-index:10;border:2px solid #fff;border-radius:20px;overflow:hidden;background:rgba(0,0,0,.55);display:none}
+#windArrowIcon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:55px;line-height:1;transition:transform .4s;z-index:2}
+#windNum{position:absolute;top:-40px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#f7e017;padding:4px 8px;border-radius:16px;font-weight:bold;font-size:28px;white-space:nowrap;border:1px solid #ecebe6}
+#windWrap{position:absolute;bottom:80px;left:7.5%;right:7.5%;height:30px;z-index:10;border:2px solid #fff;border-radius:20px;overflow:hidden;background:rgba(0,0,0,.55);display:none}
 #windCenter{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.7);z-index:1}
 #windFill{position:absolute;top:0;bottom:0;background:#38bdf8;z-index:2;transition:left .4s,width .4s}
-#windArrowBar{position:absolute;bottom:78px;left:50%;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #fff;transform:translateX(-50%);z-index:11;display:none;filter:drop-shadow(0 2px 2px #000)}
-#windHintTxt{position:absolute;bottom:145px;left:0;right:0;text-align:center;color:#fff;font-weight:bold;text-shadow:2px 2px 0 #000;z-index:15;font-size:12px;display:none}
-#msg{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:30px;font-weight:bold;color:#fff;text-shadow:3px 3px 0 #000;z-index:30;display:none;text-align:center;width:90%}
+#windArrowBar{position:absolute;bottom:58px;left:50%;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #fff;transform:translateX(-50%);z-index:11;display:none;filter:drop-shadow(0 2px 2px #000)}
+#windHintTxt{position:absolute;bottom:125px;left:0;right:0;text-align:center;color:#f7f0f0;font-weight:bold;text-shadow:2px 2px 0 #000;z-index:15;font-size:24px;display:none}
+#msg{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:68px;font-weight:bold;color:#2f42ac;text-shadow:3px 3px 0 #000;z-index:30;display:none;text-align:center;width:90%}
 #hint{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff;font-weight:bold;text-shadow:2px 2px 0 #000;z-index:15;font-size:13px}
 #confetti{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden;display:none}
 .conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2.5s linear forwards}
 @keyframes fall{to{transform:translateY(780px) rotate(720deg);opacity:.8}}
-#badgeModal{position:absolute;inset:0;background:rgba(0,0,0,.85);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
-#badgeModal .medal{font-size:80px}
-#badgeModal button{padding:12px 24px;background:#ffd700;border:none;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer;margin-top:15px}
 #gameOverModal{position:absolute;inset:0;background:rgba(0,0,0,.85);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
-#gameOverModal h2{font-size:32px;margin:10px 0}
-#gameOverModal button{padding:14px 28px;background:#22c55e;color:#fff;border:none;border-radius:14px;font-weight:bold;font-size:19px;cursor:pointer;margin-top:15px}
-#musicBar{position:absolute;top:48px;right:10px;z-index:30;display:flex;gap:5px;align-items:center}
+#gameOverModal h2{font-size:40px;margin:10px 0}
+#gameOverModal button{padding:14px 28px;background:#22c55e;color:#fff;border:none;border-radius:14px;font-weight:bold;font-size:40px;cursor:pointer;margin-top:15px}
+#musicBar{position:absolute;top:48px;right:10px;z-index:30;display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:20px}
 #musicBtn{background:rgba(0,0,0,.75);color:#fff;border:1px solid #fff;border-radius:20px;padding:6px 10px;cursor:pointer;font-size:12px}
-#musicSelect{background:rgba(0,0,0,.8);color:#fff;border:1px solid #fff;border-radius:20px;padding:6px;font-size:12px;outline:none;cursor:pointer;max-width:140px}
+#musicSelect{background:rgba(0,0,0,.8);color:#fff;border:1px solid #fff;border-radius:20px;padding:6px;font-size:12px;outline:none;cursor:pointer;max-width:150px}
+#volSlider{width:160px !important;height:32px !important;cursor:pointer;accent-color:#ffd700}
+#volSlider::-webkit-slider-thumb{width:30px;height:30px}
+#volLabel{font-size:22px !important;min-width:55px !important}
+#volLabel{color:#ffd700;font-size:11px;font-weight:bold;min-width:30px;text-align:center}
+#exitMenuModal{position:absolute;inset:0;background:rgba(0,0,0,.85);z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
+#exitMenuModal button{width:500px;max-width:95%;padding:30px;border:none;border-radius:30px;font-weight:bold;font-size:40px;cursor:pointer;margin:14px 0}
+#exitConfirmModal{position:absolute;inset:0;background:rgba(0,0,0,.88);z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
+#exitConfirmModal button{width:200px;max-width:80%;padding:13px;border:none;border-radius:14px;font-weight:bold;font-size:18px;cursor:pointer;margin:8px 0}
+#achModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px;overflow:auto}
+#achList{width:160%;max-width:420px;max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.achItem{background:rgba(255,255,255,.12);border:2px solid #ffd700;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;text-align:left}
+.achItem{
+  padding: 36px !important;
+  gap: 20px !important;
+  min-height: 140px !important;
+  cursor: pointer !important;
+}
+.achItem img{width:50px;height:54px;object-fit:contain;filter:contrast(1.15) saturate(1.35) brightness(1.08);background:rgba(255,255,255,.15);border-radius:8px;padding:2px}
+#levelsModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px;overflow:auto}
+#levelsGrid{width:100%;max-width:660px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+#levelsModal h2{font-size:40px}
+#levelsModal p{font-size:26px !important}
+.levelBtn{padding:28px 0;border-radius:14px;border:2px solid #fff;font-weight:bold;font-size:34px;cursor:pointer;min-height:84px}
+.levelBtn.open{background:#22c55e;color:#f5f6f7}
+.levelBtn.locked{background:#334155;color:#94a3b8;opacity:.7}
+.levelBtn.current{background:#ffd700;color:#000;border-color:#ffd700}
+#homeExitConfirm{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:210;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
+#homeExitConfirm button{width:200px;max-width:80%;padding:13px;border:none;border-radius:14px;font-weight:bold;font-size:18px;cursor:pointer;margin:8px 0}
+#helpModal{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:220;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:left;padding:16px;overflow:auto}
+#helpContent{width:100%;max-width:380px;max-height:72vh;overflow:auto;background:linear-gradient(180deg,#1e293b,#0f172a);border:2px solid #ffd700;border-radius:16px;padding:16px}
+.helpCard{background:rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin:8px 0;border-left:4px solid #22c55e;cursor:pointer}
+.helpCard.blue{border-left-color:#38bdf8}
+.helpCard.pink{border-left-color:#ec4899}
+.helpCard.gold{border-left-color:#ffd700}
+.helpCard.red{border-left-color:#ef4444}
+.helpCard.purple{border-left-color:#a78bfa}
+.helpCard h3{margin:0 0 5px 0;font-size:16px}
+.helpCard p{margin:0;font-size:13px;line-height:1.6;opacity:.95}
+#helpZoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:230;display:none;align-items:center;justify-content:center;padding:20px}
+#helpZoom.show{display:flex}
+#helpZoomCard{width:100%;max-width:420px;background:#1e293b;border:3px solid #ffd700;border-radius:20px;padding:22px;text-align:center}
+#helpZoomCard h3{font-size:26px;margin:0 0 12px 0}
+#helpZoomCard p{font-size:22px;line-height:1.8;margin:0}
+#helpZoomHint{font-size:14px;opacity:.7;margin-top:14px}
+#startScreen{justify-content:flex-start !important;gap:12px !important;padding:20px 16px 20px !important}#startScreen h1{font-size:36px !important}#startScreen input,#startScreen select{width:100% !important;height:64px !important;font-size:20px !important;text-align:left !important;justify-content:flex-start !important;padding-left:16px !important;border-radius:14px !important}#startScreen button{width:100% !important;height:64px !important;font-size:22px !important;display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;border-radius:14px !important;font-weight:800 !important}
+#startScreen{padding:20px 16px 20px !important;gap:12px !important;justify-content:flex-start !important}
+#startScreen h1{font-size:36px !important}
+#startScreen input,#startScreen select{width:100% !important;max-width:none !important;height:90px !important;font-size:48px !important;text-align:left !important;padding-left:16px !important;border-radius:14px !important}
+#startScreen button{width:100% !important;max-width:none !important;height:90px !important;font-size:48px !important;font-weight:1000 !important;border-radius:14px !important;display:flex !important;align-items:center !important;justify-content:center !important}
+#startScreen{width:100% !important;min-height:100dvh !important;height:100dvh !important;justify-content:center !important;gap:16px !important;padding:100px 100px !important;box-sizing:border-box !important}
+#startScreen h1{font-size:48px !important;margin-bottom:4px !important}
+#startScreen input,#startScreen select{width:100% !important;max-width:none !important;height:90px !important;font-size:48px !important;text-align:center !important;padding-left:0px !important;border-radius:14px !important}
+#startScreen button{width:100% !important;max-width:none !important;height:90px !important;font-size:48px !important;font-weight:1000 !important;border-radius:14px !important;display:flex !important;align-items:center !important;justify-content:center !important}
+#startScreen p{font-size:20px !important}
+#startScreen small{font-size:18px !important}
+#startScreen .subtitle{font-size:30px !important}
+#startScreen button, #startScreen .bottle-wrap{margin-left:80px !important;margin-bottom:10px !important;height:80px !important;width:calc(100% - 40px) !important;position:relative !important;overflow:visible !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;border-radius:50px 16px 16px 50px / 50% 50% 50% 50% !important}
+#startScreen .bottle-0{ background:#ffffff !important; }
+#startScreen .bottle-1{ background:#e0e0e0 !important; }
+#startScreen button{padding:0 20px !important;font-size:20px !important;font-weight:700 !important;text-align:center !important;border:none !important}
+#startScreen .bottle-wrap input, #startScreen .bottle-wrap select{width:100% !important;height:100% !important;background:transparent !important;border:none !important;outline:none !important;font-size:20px !important;font-weight:700 !important;text-align:center !important;padding:0 20px !important;box-sizing:border-box !important}
+#startScreen button::before, #startScreen .bottle-wrap::before{content:"" !important;position:absolute !important;left:-58px !important;top:50% !important;transform:translateY(-50%) !important;width:60px !important;height:11px !important;background:inherit !important;filter:brightness(0.85) !important;border-radius:3px 0 0 3px !important;z-index:1 !important}
+#startScreen .bottle-0::before{ background:#ffffff !important; filter:brightness(0.9) !important; }
+#startScreen .bottle-1::before{ background:#e0e0e0 !important; filter:brightness(0.9) !important; }
+#startScreen button::after, #startScreen .bottle-wrap::after{content:"" !important;display:block !important;position:absolute !important;left:-70px !important;top:50% !important;transform:translateY(-50%) !important;width:12px !important;height:28px !important;background:inherit !important;filter:brightness(0.68) !important;border-radius:5px 2px 2px 5px !important;z-index:2 !important;box-shadow:inset -5px 0 0 rgba(0,0,0,0.9), 0 0 0 1px rgba(0,0,0,0.25) !important}
+#startScreen .bottle-0::after{ background:#ffffff !important; filter:brightness(0.78) !important; }
+#startScreen .bottle-1::after{ background:#e0e0e0 !important; filter:brightness(0.78) !important; }
+#startScreen{align-items:center !important;display:flex !important;flex-direction:column !important}
+#startScreen button, #startScreen .bottle-wrap{width:min(100vw, 480px) !important;margin-left:70px !important;margin-right:0 !important;margin-bottom:10px !important;align-self:center !important;flex-shrink:0 !important;box-sizing:border-box !important}
+#startScreen button, #startScreen .bottle-wrap{height:100px !important}
+#startScreen button, #startScreen .bottle-wrap input, #startScreen .bottle-wrap select{font-size:48px !important;font-weight:1000 !important;line-height:1 !important;padding:0 20px !important}
+#startScreen button::before, #startScreen .bottle-wrap::before{height:20px !important;width:60px !important}
+#startScreen button::after, #startScreen .bottle-wrap::after{height:52px !important;width:16px !important}
+#startScreen{z-index:100 !important;background:linear-gradient(#1e3a8a,#0f172a) !important}
+#badgePopup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(119, 202, 10, 0.75);backdrop-filter:blur(3px)}
+#badgePopup.show{display:flex}
+.badge-card{text-align:center;background:#1ebee6!important;color:#fff;padding:34px 26px;border-radius:22px;width:70vw;max-width:90vw;border:2px solid gold;box-shadow:0 0 40px rgba(255,215,0,0.5);animation:badgePop 0.6s ease}
+@keyframes badgePop{0%{transform:scale(0.3) rotate(-10deg);opacity:0}60%{transform:scale(1.15) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.badge-medal{font-size:140px !important; line-height:1.2 !important; display:block !important; filter:drop-shadow(0 0 15px gold); animation: badgeShine 2.6s ease-in-out infinite alternate; position:relative; z-index:1}
+.badge-name{font-size:40px;font-weight:bold;margin:30px 0 5px}
+.badge-player{font-size:40px;color:#ffd700;margin-bottom:17px}
+.badge-btn{background:gold;color:#000;border:none;padding:12px 26px;border-radius:12px;font-weight:bold;font-size:24px;cursor:pointer;margin-top:10px}
+#topBar{height:58px !important}
+#topBar button{font-size:28px !important;min-width:72px !important;min-height:62px !important}
+#topBar{font-size:13px !important;padding:9px 10px !important;gap:6px !important;height:52px !important}
+#topBar span,#topBar div{font-size:13px !important;line-height:1.2 !important;padding:2px 4px !important}
+#hearts,#levelTxt,#scoreTxt{font-size:14px !important}
+#topBar button{font-size:13px !important;min-width:44px !important;min-height:36px !important}
+#musicBar{font-size:32px !important;padding:10px !important}
+#musicBar span{color:#fff !important;text-shadow:0 2px 6px rgba(0,0,0,0.9) !important;font-weight:700 !important}
+#volLabel{color:#fde047 !important}
+#gameVolLabel{color:#4ade80 !important}
+#musicBar{color:#fff !important}
+#musicBar *,#musicSelect,#musicBtn{font-size:12px !important}
+#musicBar{padding:5px 6px !important}
+#musicBtn{padding:10px 16px !important}
+#powerWrap{height:55px !important}
+#greenZone{height:100% !important}
+#needle{width:65px !important;height:55px !important;background:white !important;clip-path:polygon(0 0,100% 0,50% 100%) !important;opacity:1 !important;visibility:visible !important;z-index:10 !important}
+#hand{background:transparent !important;width:200px !important;height:auto !important;left:0px !important;bottom:700px !important;z-index:30 !important;opacity:1 !important;display:block !important}
+#bottle{width:130px !important;height:auto !important;z-index:31 !important;background:transparent !important;opacity:1 !important}
+#broken{width:150px !important;height:auto !important;z-index:31 !important;background:transparent !important}
+*{ -webkit-touch-callout:none !important; -webkit-user-select:none !important; user-select:none !important; }
+html,body,#game{ touch-action:none !important; }
+img{ -webkit-user-drag:none; }
+/* تكبير التعليمات كلها - قائمة + قسم بارز */
+#helpModal{ padding:8px !important; }
+#helpModal #helpContent{ width:100vw !important;background:#0404a1 !important; max-width:600px !important; max-height:85vh !important; padding:20px 18px !important; }
+#helpModal h2{ font-size:32px !important; }
+#helpModal #helpContent .helpCard{ padding:20px 18px !important; margin:12px 0 !important; }
+#helpModal #helpContent .helpCard h3{ font-size:32px !important; line-height:1.5 !important; margin-bottom:10px !important; }
+#helpModal #helpContent .helpCard p{ font-size:32px !important; line-height:1.9 !important; }
+#helpModal #helpClose{ font-size:25px !important; padding:16px 32px !important; }
+
+#helpZoom{ padding:10px !important; }
+#helpZoomCard{ width:160vw !important; background:#fffb00 !important; max-width:680px !important; padding:40px 28px !important; }
+#helpZoomCard h3{ font-size:42px !important; line-height:2 !important; margin-bottom:16px !important; }
+#helpZoomCard p{ font-size:42px !important; line-height:2 !important; }
+#helpZoomHint{ font-size:42px !important; margin-top:18px !important; }
+#startBtn{ margin-top:100px !important; }
+#exitBtn{ margin-top:8px !important; }
+/* زر Levels - بنفسجي حاليا */
+#levelsBtn{
+  background:#f59e0b  !important;
+  font-size:22px !important;
+}
+
+/* زر Achievements - برتقالي حاليا */
+#achBtn{
+  background:#f59e0b !important;
+  font-size:22px !important;
+}
+
+/* زر How to Play - ازرق حاليا */
+#helpBtn{
+  background:#f59e0b  !important;
+  font-size:22px !important;
+}
+
+/* زر START - اخضر حاليا */
+#startBtn{
+  background:#22c55e !important;
+  font-size:42px !important;
+}
+
+/* زر Exit - احمر حاليا */
+#homeExitBtn{
+  background:#ef4444 !important;
+  font-size:36px !important;
+}
+#tutorialFinger{position:absolute;left:50%;bottom:260px;transform:translateX(-50%);z-index:50;text-align:center;display:none;pointer-events:none}
+#tutorialFinger .finger{font-size:64px;display:block;animation:fingerPress 1.4s infinite}
+#tutorialFinger .tutText{background:rgba(0,0,0,.85);color:#fff;font-size:17px;font-weight:bold;padding:10px 14px;border-radius:14px;margin-top:6px;line-height:1.5;border:2px solid #ffd700}
+@keyframes fingerPress{0%,100%{transform:scale(1)}50%{transform:scale(.82) translateY(10px)}}
 </style>
 </head>
 <body>
+<audio id="snd-throw" src="drum-throw.mp3" preload="auto"></audio>
+<audio id="snd-cymbal" src="cymbal-success.mp3" preload="auto"></audio>
+<audio id="snd-bravo" src="crowd-bravo.mp3" preload="auto"></audio>
+<audio id="snd-oh" src="crowd-oh.mp3" preload="auto"></audio>
+<audio id="snd-glass" src="glass-break.mp3" preload="auto"></audio>
+<audio id="medalSound" src="medal-win.mp3" preload="auto"></audio>
 <div id="startScreen">
   <h1>🍾 Bottle Challenge</h1>
   <p id="startSub">Enter your name to start</p>
-  <input id="playerName" placeholder="Your Name / اسمك / Ton Nom" maxlength="20">
-  <select id="langSelect">
-    <option value="en">English - Default</option>
-    <option value="ar">العربية</option>
-    <option value="fr">Français</option>
-    <option value="es">Español</option>
-    <option value="de">Deutsch</option>
-    <option value="tr">Türkçe</option>
-  </select>
+  <div class="bottle-wrap bottle-0"><input id="playerName" placeholder="Your Name / اسمك / Ton Nom" maxlength="20"></div>
+  <div class="bottle-wrap bottle-1">
+    <select id="langSelect">
+  <option value="" selected>🌐 Language - اللغة</option>
+  <option value="en">English</option>
+  <option value="ar">العربية</option>
+  <option value="fr">Français</option>
+  <option value="es">Español</option>
+  <option value="de">Deutsch</option>
+  <option value="tr">Türkçe</option>
+</select></div>
+  <button id="levelsBtn" type="button">🗺️ Levels</button>
+  <button id="achBtn" type="button">🏆 Achievements</button>
+  <button id="helpBtn" type="button">📖 How to Play</button>
   <button id="startBtn" type="button">▶️ START</button>
+  <button id="homeExitBtn" type="button">🚪 Exit</button>
   <p style="font-size:12px;opacity:.7;margin-top:12px">3 lives ❤️❤️❤️ • Get the bottle in the green zone</p>
+  <p id="welcomeBack" style="font-size:14px;color:#ffd700;font-weight:bold;display:none"></p>
 </div>
-<div id="game">
-  <div id="topBar"><span id="levelTxt">Level 1</span><span id="scoreTxt">✅ 0 / 10</span><span id="needTxt">Need: 5</span><span id="hearts">❤️❤️❤️</span></div>
-  <div id="musicBar">
-    <select id="musicSelect">
-      <option value="0">🎵 1. Chill - L1</option>
-      <option value="1">🎵 2. Happy - L2</option>
-      <option value="2">🎵 3. Epic - L3</option>
-      <option value="3">🎵 4. Retro - L4</option>
-      <option value="4">🎵 5. Dreamy - L5</option>
-      <option value="5">🎵 6. Jazz Night - L6</option>
-      <option value="6">🎵 7. Adventure - L7</option>
-      <option value="7">🎵 8. Calm Piano - L8</option>
-      <option value="8">🎵 9. Party - L9</option>
-      <option value="9">🎵 10. Mystery - L10</option>
-    </select>
-    <button id="musicBtn">🔊 ON</button>
+<div id="achModal"><h2 id="achTitle">🏆 Achievements</h2><p id="achSub" style="opacity:.8;font-size:14px"></p><div id="achList"></div><button id="achClose" style="padding:12px 24px;background:#ffd700;border:none;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer">Close</button></div>
+<div id="levelsModal"><h2 id="levelsTitle">🗺️ Levels</h2><p id="levelsSub" style="opacity:.8;font-size:13px"></p><div id="levelsGrid"></div><button id="levelsClose" style="padding:12px 24px;background:#ffd700;border:none;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer">Close</button></div>
+<div id="homeExitConfirm"><div style="font-size:60px">🚪</div><h2 id="homeExitTitle" style="font-size:24px">Do you really want to exit the game?</h2><button id="homeExitYes" style="background:#ef4444;color:#fff">✅ Yes</button><button id="homeExitNo" style="background:#22c55e;color:#fff">❌ Cancel</button></div>
+<div id="helpModal">
+  <h2 id="helpTitle" style="margin:4px 0 8px 0;color:#ffd700;text-align:center">📖 How to Play - تعليمات اللعبة</h2>
+  <div id="helpContent">
+    <div class="helpCard"><h3 style="color:#22c55e">🎯 1. Goal - الهدف</h3><p id="helpGoal">Throw the bottle and land it in the green zone. Complete 10 throws in each level.</p></div>
+    <div class="helpCard blue"><h3 style="color:#38bdf8">👆 2. How to Play - كيف تلعب؟</h3><p id="helpPlay">Press and HOLD anywhere on the screen. The needle will move left and right. Release to throw the bottle.</p></div>
+    <div class="helpCard"><h3 style="color:#22c55e">🎯 3. Power Bar - شريط القوة العادي</h3><p id="helpPower">At the bottom there is a colorful bar. The GREEN zone in the middle is the target. Try to stop the white needle inside the GREEN zone. If the needle is in the green zone, you win the throw. If it is outside, the bottle breaks.</p></div>
+    <div class="helpCard pink"><h3 style="color:#ec4899">🌬️ 4. Wind Bars - أشرطة الرياح (From Level 11)</h3><p id="helpWind">From level 11, wind appears. Look at the white circle and the blue / orange bar. If the arrow points LEFT, the wind pushes your bottle to the LEFT, so aim a little to the RIGHT. If the arrow points RIGHT, aim a little to the LEFT. If there is no wind, aim in the CENTER. The bigger the number, the stronger the wind.</p></div>
+    <div class="helpCard red"><h3 style="color:#ef4444">❤️ 5. Hearts - القلوب</h3><p id="helpHearts">Each level starts with 3 hearts. If you break a bottle, you lose 1 heart. If all hearts finish, you stay in the same level and try again. If you win all 10 throws without breaking any bottle, you get an EXTRA heart in the next level.</p></div>
+    <div class="helpCard gold"><h3 style="color:#ffd700">🏆 6. Win / Lose - الفوز والخسارة</h3><p id="helpWin">You must complete ALL 10 throws. If you get 5 or more successes in 10 throws, you WIN the level and go to the next level. If you get less than 5, you try the same level again. If you break the bottle, you lose a heart, but keep playing until the 10 throws finish.</p></div>
+    <div class="helpCard purple"><h3 style="color:#a78bfa">👑 7. Badges & Levels - النياشين والمستويات</h3><p id="helpBadges">Every 3 levels you win, you get a Royal Badge. You can see all your badges in Achievements. You can choose any level you unlocked in Levels. Locked levels 🔒 open only after you win the level before them.</p></div>
+    <div class="helpCard blue"><h3 style="color:#38bdf8">🔊 8. Sound - الصوت</h3><p id="helpSound">Use the 🔊 button to mute / unmute. Use the slider next to it to make the sound louder or quieter. You can choose your music from the list: Soft Piano, Lo-Fi, Guitar, Calm Night, Morning Peace, Für Elise.</p></div>
+    <div class="helpCard"><h3 style="color:#22c55e">💡 9. Quick Tips - نصائح سريعة</h3><p id="helpTips">• Don't rush - watch the needle.<br>• In windy levels, always check the wind arrow first.<br>• Aim for the center of the green zone.<br>• 10 perfect throws = extra heart!</p></div>
   </div>
-  <div id="roomWindow"><div class="windLine" style="top:20px;width:40px"></div><div class="windLine" style="top:50px;width:55px;animation-delay:.3s"></div><div class="windLine" style="top:80px;width:35px;animation-delay:.6s"></div>🌬️</div>
+  <button id="helpClose" style="margin-top:12px;padding:12px 28px;background:#ffd700;border:none;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer">✅ Got it - فهمت</button>
+</div>
+<div id="helpZoom"><div id="helpZoomCard"><h3 id="helpZoomTitle"></h3><p id="helpZoomText"></p><div id="helpZoomHint">اضغط في أي مكان للرجوع - Tap anywhere to go back</div></div></div>
+<div id="game">
+  <div id="topBar"><span id="levelTxt">Level 1</span><span id="scoreTxt">✅ 0 / 10</span><span id="hearts">❤️❤️❤️</span><span id="playerNameTop">👑 Player</span><button id="exitBtn">🚪</button></div>
+<div id="musicBar">
+  <button id="musicBtn">🔊 ON</button>
+  <span>🎵</span><span id="volLabel">70%</span><input id="volSlider" type="range" min="0" max="100" value="70" style="width:90px !important">
+  <span>🎮</span><span id="gameVolLabel">70%</span><input id="gameVolSlider" type="range" min="0" max="100" value="70" style="width:90px !important;accent-color:#22c55e">
+</div>
+<div id="watchAdBtn" style="position:absolute;top:140px;right:8px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:2px" onclick="event.stopPropagation();watchAd()" ontouchstart="event.stopPropagation()" onmousedown="event.stopPropagation()">
+  <div style="width:72px;height:72px;background:#e62117;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,0.4);border:2px solid white;cursor:pointer">
+    <div style="font-size:28px;color:white;margin-left:3px">▶</div>
+  </div>
+  <div style="background:rgba(0,0,0,0.75);color:white;font-size:28px;font-weight:bold;padding:3px 7px;border-radius:10px;white-space:nowrap">شاهد فيديو +1 ❤️</div>
+</div>
+<script>
+let adHeartsUsed = 0;
+
+function watchAd(){
+  let current = 0;
+  if(typeof lives !== 'undefined'){ current = lives; }
+  else if(typeof hearts !== 'undefined'){ current = hearts; }
+  else if(typeof hp !== 'undefined'){ current = hp; }
+
+  if(current <= 3){ adHeartsUsed = 0; }
+  if(adHeartsUsed >= 2){ return; }
+  if(current >= 5){ return; }
+
+  document.getElementById('adModal').style.display = 'block';
+  let v = document.getElementById('adVideo');
+  v.currentTime = 0;
+  v.muted = false; // شغل الصوت
+  v.volume = 1;
+  v.play();
+
+  // لما يخلص الفيديو كامل، أعطي القلب
+  v.onended = function(){
+    document.getElementById('adModal').style.display = 'none';
+
+    if(typeof lives !== 'undefined'){ lives += 1; }
+    if(typeof hearts !== 'undefined'){ hearts += 1; }
+    if(typeof hp !== 'undefined'){ hp += 1; }
+    adHeartsUsed += 1;
+
+    if(typeof updateUI === 'function'){ updateUI(); }
+    if(typeof updateHearts === 'function'){ updateHearts(); }
+  };
+}
+
+function closeAd(){
+  let v = document.getElementById('adVideo');
+  v.pause();
+  document.getElementById('adModal').style.display = 'none';
+}
+</script>
+<div id="roomWindow"><div class="windLine" style="top:20px;width:40px"></div><div class="windLine" style="top:50px;width:55px;animation-delay:.3s"></div><div class="windLine" style="top:80px;width:35px;animation-delay:.6s"></div>🌬️</div>
   <div id="tableTint"></div>
-  <img id="hand" src="hand.png">
-  <img id="bottle" src="bottle1.png" onerror="this.src='bottle10.png'">
-  <img id="broken" src="broken.png">
+  <img id="hand" src="hand-closed.png">
+  <img id="bottle" src="bottle.png">
+  <img id="broken" src="bottle-broken.png">
+  <div id="tutorialFinger">
+  <span class="finger">👆</span>
+  <div class="tutText">اضغط مطولاً ثم اترك المؤشر<br>على منطقة الهدف الخضراء 🎯<br>Press & hold, then release<br>on the GREEN zone</div>
+</div>
   <div id="msg"></div>
   <div id="hint"></div>
   <div id="windCircle"><div id="windNum">2.0</div><div class="ring1"></div><div class="ring2"></div><div id="windArrowIcon">➤</div></div>
@@ -100,218 +343,642 @@ body{margin:0;background:#111;display:flex;justify-content:center;align-items:ce
   <div id="powerWrap"><div id="greenZone"></div></div>
   <div id="needle"></div>
   <div id="confetti"></div>
-  <div id="badgeModal"><div class="medal">🏅</div><h2 id="badgeTitle">Badge!</h2><p id="badgeText"></p><button id="badgeBtn">Continue</button></div>
   <div id="gameOverModal"><div style="font-size:70px">💔</div><h2 id="gameOverTitle">Game Over</h2><p id="gameOverText">Hearts finished</p><button id="retryBtn">🔄 Try Same Level Again</button></div>
+  <div id="exitMenuModal"><h2 id="exitMenuTitle" style="font-size:26px;margin-bottom:10px">🚪 Exit</h2><button id="homeBtn" style="background:#3b82f6;color:#fff">🏠 Back to Home</button><button id="exitGameBtn" style="background:#ef4444;color:#fff">🚪 Exit Game</button><button id="exitCancelBtn" style="background:#64748b;color:#fff">❌ Cancel</button></div>
+  <div id="exitConfirmModal"><div style="font-size:60px">🚪</div><h2 id="exitConfirmTitle" style="font-size:24px">Do you really want to exit the game?</h2><button id="exitYesBtn" style="background:#ef4444;color:#fff">✅ Yes</button><button id="exitNoBtn" style="background:#22c55e;color:#fff">❌ Cancel</button></div>
+</div>
+<div id="badgePopup">
+  <div class="badge-card">
+    <div class="badge-medal" id="badgePopupIcon">🏅</div>
+    <div class="badge-name" id="badgePopupTitle">نيشان جديد</div>
+    <div class="badge-player" id="badgePopupPlayer"></div>
+    <div id="badgePopupDesc"></div>
+    <button class="badge-btn" id="badgePopupClose">استمر</button>
+  </div>
 </div>
 <script>
-let playerName="Player", lang="en";
-let level=1,success=0,throws=0,power=0,dir=1,charging=false,flying=false,timer=null,lives=3,musicOn=true,musicTimer=null,musicIdx=0,gameOverShown=false;
-let currentWindDir=0, currentWindPower=0;
-let game=document.getElementById('game');
+var playerName="Player", lang="en";
+var langSelectEl=document.getElementById('langSelect');
+langSelectEl.addEventListener('change',function(){
+  var v=this.value;
+  if(!v) return;
+  lang=v;
+  document.getElementById('startBtn').innerText=T[lang].start;
+  document.getElementById('startSub').innerText=T[lang].sub;
+  document.getElementById('levelsBtn').innerText="🗺️ "+T[lang].menuLevels;
+  document.getElementById('achBtn').innerText="🏆 "+T[lang].menuAch;
+  document.getElementById('helpBtn').innerText="📖 "+T[lang].menuHelp;
+  document.getElementById('homeExitBtn').innerText="🚪 "+T[lang].menuExit;
+  updateHelpTexts();
+  setTimeout(function(){ langSelectEl.value=""; },100);
+});
+var level=1,success=0,throws=0,power=0,dir=1,charging=false,flying=false,timer=null,lives=3,maxLives=3,musicOn=false,musicTimer=null,musicIdx=0,gameOverShown=false;
+var currentWindDir=0, currentWindPower=0;
+var badgeShown=false, exitShown=false;
+var startLevelChoice=1;
+var masterVolume=0.70;
+var game=document.getElementById('game');
+function safeGet(k){ try{ return window.localStorage ? localStorage.getItem(k) : null; }catch(e){ return null; } }
+function safeSet(k,v){ try{ if(window.localStorage) localStorage.setItem(k,v); }catch(e){} }
+function loadSavedName(){ try{ var n=safeGet('bottle_playerName'); if(n){ playerName=n; var inp=document.getElementById('playerName'); if(inp) inp.value=n; var w=document.getElementById('welcomeBack'); if(w){ w.style.display='block'; w.innerText='👋 Welcome back, '+n; } } }catch(e){} }
+function saveName(){ safeSet('bottle_playerName', playerName); }
+function getAchievements(){ try{ var s=safeGet('bottle_achievements'); return s ? JSON.parse(s) : []; }catch(e){ return []; } }
+function saveAchievement(ach){ try{ var arr=getAchievements(); arr.push(ach); safeSet('bottle_achievements', JSON.stringify(arr)); }catch(e){} }
+function getMaxLevel(){ try{ var v=parseInt(safeGet('bottle_maxLevel')||'1'); return isNaN(v)?1:Math.max(1,v); }catch(e){ return 1; } }
+function saveMaxLevel(lv){ try{ var cur=getMaxLevel(); if(lv>cur) safeSet('bottle_maxLevel', String(lv)); }catch(e){} }
+function loadVolume(){ try{ var v=parseFloat(safeGet('bottle_volume')); if(!isNaN(v)){ masterVolume=v; var s=document.getElementById('volSlider'); if(s) s.value=Math.round(v*100); var l=document.getElementById('volLabel'); if(l) l.innerText=Math.round(v*100)+'%'; } }catch(e){} }
+loadSavedName(); loadVolume();
 function needlePos(p){ return (7.5 + p*0.85) + '%'; }
 function setNeedle(p){ document.getElementById('needle').style.left = needlePos(p); }
-const T={
-en:{start:"▶️ START",sub:"Enter your name to start",hint:"Press & hold, then release to throw",need:"Need:",level:"Level",well:"Well Done",badge:"New Badge!",badgeText:"You completed 3 levels",cont:"Continue",gameOver:"Game Over",gameOverText:"Hearts finished - You stay in same level",retry:"🔄 Try Same Level Again",tryAgain:"Try Again",perfect:"Perfect! ✅",broken:"Broken! ❌",wind:"Wind",windLeft:"Wind ← Left - Aim RIGHT",windRight:"Wind → Right - Aim LEFT",windCalm:"No Wind - Aim Center"},
-ar:{start:"▶️ ابدأ",sub:"اكتب اسمك للبدء",hint:"اضغط مطولاً ثم اترك لترمي",need:"المطلوب:",level:"المستوى",well:"أحسنت",badge:"نيشان جديد!",badgeText:"أنجزت 3 مستويات",cont:"متابعة",gameOver:"انتهت القلوب",gameOverText:"انتهت قلوبك - ستبقى في نفس المستوى",retry:"🔄 حاول نفس المستوى مجدداً",tryAgain:"حاول مجدداً",perfect:"ممتاز! ✅",broken:"انكسرت! ❌",wind:"الرياح",windLeft:"رياح ← يسار - صوّب يمين",windRight:"رياح → يمين - صوّب يسار",windCalm:"لا رياح - صوّب النص"},
-fr:{start:"▶️ COMMENCER",sub:"Entrez votre nom",hint:"Appuyez et relâchez pour lancer",need:"Besoin:",level:"Niveau",well:"Bravo",badge:"Nouveau Badge!",badgeText:"Vous avez terminé 3 niveaux",cont:"Continuer",gameOver:"Partie Terminée",gameOverText:"Coeurs terminés - Vous restez au même niveau",retry:"🔄 Réessayer le même niveau",tryAgain:"Réessayer",perfect:"Parfait! ✅",broken:"Cassée! ❌",wind:"Vent",windLeft:"Vent ← Gauche - Visez Droite",windRight:"Vent → Droite - Visez Gauche",windCalm:"Pas de vent - Visez Centre"},
-es:{start:"▶️ EMPEZAR",sub:"Escribe tu nombre",hint:"Mantén y suelta para lanzar",need:"Necesitas:",level:"Nivel",well:"¡Bien Hecho!",badge:"¡Nueva Medalla!",badgeText:"Completaste 3 niveles",cont:"Continuar",gameOver:"Fin del Juego",gameOverText:"Sin corazones - Te quedas en el mismo nivel",retry:"🔄 Intentar el mismo nivel",tryAgain:"Intentar de nuevo",perfect:"¡Perfecto! ✅",broken:"¡Rota! ❌",wind:"Viento",windLeft:"Viento ← Izquierda - Apunta Derecha",windRight:"Viento → Derecha - Apunta Izquierda",windCalm:"Sin viento - Apunta Centro"},
-de:{start:"▶️ START",sub:"Gib deinen Namen ein",hint:"Halten und loslassen zum Werfen",need:"Brauchst:",level:"Level",well:"Gut Gemacht",badge:"Neues Abzeichen!",badgeText:"Du hast 3 Level geschafft",cont:"Weiter",gameOver:"Spiel Vorbei",gameOverText:"Herzen leer - Du bleibst im gleichen Level",retry:"🔄 Gleiches Level nochmal",tryAgain:"Nochmal",perfect:"Perfekt! ✅",broken:"Zerbrochen! ❌",wind:"Wind",windLeft:"Wind ← Links - Ziele Rechts",windRight:"Wind → Rechts - Ziele Links",windCalm:"Kein Wind - Ziele Mitte"},
-tr:{start:"▶️ BAŞLA",sub:"Adını yaz",hint:"Basılı tut ve bırak",need:"Gerekli:",level:"Seviye",well:"Aferin",badge:"Yeni Rozet!",badgeText:"3 seviyeyi tamamladın",cont:"Devam",gameOver:"Oyun Bitti",gameOverText:"Kalpler bitti - Aynı seviyede kalıyorsun",retry:"🔄 Aynı seviyeyi tekrar dene",tryAgain:"Tekrar Dene",perfect:"Mükemmel! ✅",broken:"Kırıldı! ❌",wind:"Rüzgar",windLeft:"Rüzgar ← Sol - Sağa Nişan Al",windRight:"Rüzgar → Sağ - Sola Nişan Al",windCalm:"Rüzgar yok - Merkeze Nişan Al"}
+var T={
+en:{start:"▶️ START",menuLevels:"Levels",menuAch:"Achievements",menuHelp:"How to Play",menuExit:"Exit",sub:"Enter your name to start",sub:"Enter your name to start",hint:"Press & hold, then release to throw - Complete 10 throws",level:"Level",well:"Well Done",badge:"New Royal Badge!",badgeText:"You completed 3 levels",cont:"Continue",gameOver:"Game Over",gameOverText:"Hearts finished - You stay in same level",retry:"🔄 Try Same Level Again",tryAgain:"Try Again - Need 8 successes in 10 throws",perfect:"Great! ✅",broken:"Broken! ❌",wind:"Wind",windLeft:"Wind ← Left - Aim RIGHT",windRight:"Wind → Right - Aim LEFT",windCalm:"No Wind - Aim Center",exitTitle:"🚪 Exit",home:"🏠 Back to Home",exitGame:"🚪 Exit Game",cancel:"❌ Cancel",confirmExit:"Do you really want to exit the game?",yes:"✅ Yes",no:"❌ Cancel",achTitle:"🏆 Achievements",achEmpty:"No badges yet - Play and collect them!",achClose:"Close",levelsTitle:"🗺️ Levels",levelsSub:"Choose a level you unlocked",levelsLocked:"This level is not unlocked yet",extraHeart:"Bravo! You got an extra heart ❤️",close:"Close",helpTitle:"📖 How to Play", helpClose:"✅ Got it",congrats:"Congratulations",champ:"Champion",reached1:"You reached Level",reached2:" - New Achievement"},
+ar:{start:"▶️ ابدأ",sub:"اكتب اسمك للبدء",hint:"اضغط مطولاً ثم اترك لترمي - أكمل العشر رميات",level:"المستوى",well:"أحسنت",badge:"نيشان ملكي جديد!",badgeText:"أنجزت 3 مستويات",cont:"متابعة",gameOver:"انتهت القلوب",gameOverText:"انتهت قلوبك - ستبقى في نفس المستوى",retry:"🔄 حاول نفس المستوى مجدداً",tryAgain:"حاول مجدداً - تحتاج 8 نجاحات من 10 رميات",perfect:"أحسنت! ✅",broken:"انكسرت! ❌",wind:"الرياح",windLeft:"رياح ← يسار - صوّب يمين",windRight:"رياح → يمين - صوّب يسار",windCalm:"لا رياح - صوّب النص",exitTitle:"🚪 خروج",home:"🏠 العودة إلى الرئيسية",exitGame:"🚪 الخروج من اللعبة",cancel:"❌ إلغاء",confirmExit:"هل تريد حقاً الخروج من اللعبة؟",yes:"✅ نعم",no:"❌ إلغاء",achTitle:"🏆 المنجزات",achEmpty:"لسه ما حصلت على نيشان - العب واجمعها!",achClose:"إغلاق",levelsTitle:"🗺️ المستويات",levelsSub:"اختر مستوى فتحته من قبل",levelsLocked:"هذا المستوى لم يفتح بعد",extraHeart:"برافو! أحسنت، حصلت على قلب إضافي ❤️",close:"إغلاق",helpTitle:"📖 تعليمات اللعبة ",helpClose:"✅ فهمت ",menuLevels:"المستويات", menuAch:"الإنجازات", menuHelp:"كيفية اللعب", menuExit:"خروج",congrats:"مبروك",champ:"بطل",reached1:"وصلت للمستوى",reached2:" - انجاز جديد"},
+fr:{start:"▶️ COMMENCER",sub:"Entrez votre nom",hint:"Appuyez et relâchez - Terminez 10 lancers",level:"Niveau",well:"Bravo",badge:"Nouveau Badge Royal!",badgeText:"Vous avez terminé 3 niveaux",cont:"Continuer",gameOver:"Partie Terminée",gameOverText:"Coeurs terminés - Vous restez au même niveau",retry:"🔄 Réessayer le même niveau",tryAgain:"Réessayer - Il faut 8 réussites sur 10",perfect:"Bravo! ✅",broken:"Cassée! ❌",wind:"Vent",windLeft:"Vent ← Gauche - Visez Droite",windRight:"Vent → Droite - Visez Gauche",windCalm:"Pas de vent - Visez Centre",exitTitle:"🚪 Quitter",home:"🏠 Retour à l'accueil",exitGame:"🚪 Quitter le jeu",cancel:"❌ Annuler",confirmExit:"Voulez-vous vraiment quitter le jeu ?",yes:"✅ Oui",no:"❌ Annuler",achTitle:"🏆 Succès",achEmpty:"Pas encore de badge - Jouez et collectionnez!",achClose:"Fermer",levelsTitle:"🗺️ Niveaux",levelsSub:"Choisissez un niveau débloqué",levelsLocked:"Ce niveau n'est pas encore débloqué",extraHeart:"Bravo! Vous avez un cœur en plus ❤️",close:"Fermer",helpTitle:"📖 Comment Jouer",helpClose:"✅ Compris",menuLevels:"Niveaux",menuAch:"Succès",menuHelp:"Comment Jouer",menuExit:"Quitter",congrats:"Félicitations",champ:"Champion",reached1:"Vous avez atteint le niveau",reached2:" - Nouveau Succès"},
+es:{start:"▶️ EMPEZAR",sub:"Escribe tu nombre",hint:"Mantén y suelta - Completa 10 lanzamientos",level:"Nivel",well:"¡Bien Hecho!",badge:"¡Nueva Medalla Real!",badgeText:"Completaste 3 niveles",cont:"Continuar",gameOver:"Fin del Juego",gameOverText:"Sin corazones - Te quedas en el mismo nivel",retry:"🔄 Intentar el mismo nivel",tryAgain:"Intentar de nuevo - Necesitas 8 aciertos de 10",perfect:"¡Bien! ✅",broken:"¡Rota! ❌",wind:"Viento",windLeft:"Viento ← Izquierda - Apunta Derecha",windRight:"Viento → Derecha - Apunta Izquierda",windCalm:"Sin viento - Apunta Centro",exitTitle:"🚪 Salir",home:"🏠 Volver al inicio",exitGame:"🚪 Salir del juego",cancel:"❌ Cancelar",confirmExit:"¿Realmente quieres salir del juego?",yes:"✅ Sí",no:"❌ Cancelar",achTitle:"🏆 Logros",achEmpty:"Aún no tienes medallas - ¡Juega y colecciona!",achClose:"Cerrar",levelsTitle:"🗺️ Niveles",levelsSub:"Elige un nivel desbloqueado",levelsLocked:"Este nivel aún no está desbloqueado",extraHeart:"¡Bravo! Tienes un corazón extra ❤️",close:"Cerrar",helpTitle:"📖 Cómo Jugar",helpClose:"✅ Entendido",menuLevels:"Niveles",menuAch:"Logros",menuHelp:"Cómo Jugar",menuExit:"Salir",congrats:"¡Felicidades",champ:"Campeón",reached1:"Has alcanzado el nivel",reached2:" - Nuevo Logro"},
+de:{start:"▶️ START",sub:"Gib deinen Namen ein",hint:"Halten und loslassen - 10 Würfe beenden",level:"Level",well:"Gut Gemacht",badge:"Neues Königliches Abzeichen!",badgeText:"Du hast 3 Level geschafft",cont:"Weiter",gameOver:"Spiel Vorbei",gameOverText:"Herzen leer - Du bleibst im gleichen Level",retry:"🔄 Gleiches Level nochmal",tryAgain:"Nochmal - Du brauchst 8 Treffer von 10",perfect:"Super! ✅",broken:"Zerbrochen! ❌",wind:"Wind",windLeft:"Wind ← Links - Ziele Rechts",windRight:"Wind → Rechts - Ziele Links",windCalm:"Kein Wind - Ziele Mitte",exitTitle:"🚪 Beenden",home:"🏠 Zurück zur Startseite",exitGame:"🚪 Spiel beenden",cancel:"❌ Abbrechen",confirmExit:"Willst du das Spiel wirklich beenden?",yes:"✅ Ja",no:"❌ Abbrechen",achTitle:"🏆 Erfolge",achEmpty:"Noch keine Abzeichen - Spiele und sammle!",achClose:"Schließen",levelsTitle:"🗺️ Level",levelsSub:"Wähle ein freigeschaltetes Level",levelsLocked:"Dieses Level ist noch nicht freigeschaltet",extraHeart:"Bravo! Du hast ein extra Herz ❤️",close:"Schließen",helpTitle:"📖 Spielanleitung",helpClose:"✅ Verstanden",menuLevels:"Level",menuAch:"Erfolge",menuHelp:"Spielanleitung",menuExit:"Beenden",congrats:"Glückwunsch",champ:"Champion",reached1:"Du hast Level erreicht",reached2:" - Neuer Erfolg"},
+tr:{start:"▶️ BAŞLA",sub:"Adını yaz",hint:"Basılı tut ve bırak - 10 atışı tamamla",level:"Seviye",well:"Aferin",badge:"Yeni Kraliyet Rozeti!",badgeText:"3 seviyeyi tamamladın",cont:"Devam",gameOver:"Oyun Bitti",gameOverText:"Kalpler bitti - Aynı seviyede kalıyorsun",retry:"🔄 Aynı seviyeyi tekrar dene",tryAgain:"Tekrar Dene - 10 atışta 8 başarı gerek",perfect:"Aferin! ✅",broken:"Kırıldı! ❌",wind:"Rüzgar",windLeft:"Rüzgar ← Sol - Sağa Nişan Al",windRight:"Rüzgar → Sağ - Sola Nişan Al",windCalm:"Rüzgar yok - Merkeze Nişan Al",exitTitle:"🚪 Çıkış",home:"🏠 Ana Sayfaya Dön",exitGame:"🚪 Oyundan Çık",cancel:"❌ İptal",confirmExit:"Gerçekten oyundan çıkmak istiyor musun?",yes:"✅ Evet",no:"❌ İptal",achTitle:"🏆 Başarımlar",achEmpty:"Henüz rozet yok - Oyna ve topla!",achClose:"Kapat",levelsTitle:"🗺️ Seviyeler",levelsSub:"Açtığın bir seviyeyi seç",levelsLocked:"Bu seviye henüz açılmadı",extraHeart:"Bravo! Ekstra kalp kazandın ❤️",close:"Kapat",helpTitle:"📖 Nasıl Oynanır",helpClose:"✅ Anladım",menuLevels:"Seviyeler",menuAch:"Başarımlar",menuHelp:"Nasıl Oynanır",menuExit:"Çıkış",congrats:"Tebrikler",champ:"Şampiyon",reached1:"Seviyeye ulaştın",reached2:" - Yeni Başarım"},
 };
 function t(k){return (T[lang]||T.en)[k]||T.en[k];}
-// * التعديل هنا: من 11 إلى 20 يكفي 6 *
-function needFor(l){ if(l==1) return 5; if(l==2) return 6; if(l==3) return 7; if(l>=11) return 6; return 8; }
-function speedFor(l){ if(l<=1) return 1.0; if(l==2) return 1.25; if(l==3) return 1.45; if(l==4) return 1.60; return 1.75; }
-function greenFor(l){
-  let widths={1:20, 2:16, 3:12, 4:10, 5:9, 6:8, 7:7, 8:6, 9:5, 10:4, 11:4, 12:4, 13:3.8, 14:3.8, 15:3.5, 16:3.5, 17:3.2, 18:3.2, 19:3, 20:3};
-  let w = widths[l] || 3;
-  return {min:50-w/2, max:50+w/2, width:w};
+var HELP_TEXT={
+en:{goal:"Throw the bottle and land it in the green zone. In each level you have 10 throws, you must win at least 8 throws to go to the next level.",play:"Press and HOLD anywhere on the screen. The needle will move left and right. Release to throw the bottle.",power:"At the bottom there is a colorful bar. The GREEN zone in the middle is the target. Try to stop the white needle inside the GREEN zone. If the needle is in the green zone, you win the throw. If it is outside, the bottle breaks and you lose a heart.",wind:"From level 11, wind appears. Look at the white circle and the blue / orange bar. If the arrow points LEFT, aim a little to the RIGHT. If it points RIGHT, aim a little to the LEFT. If there is no wind, aim in the CENTER. The bigger the number, the stronger the wind.",hearts:"Each level starts with 3 hearts. If you break a bottle, you lose 1 heart. You can only break 2 bottles. If you break a 3rd bottle, you lose all hearts, you lose the level, and you play the same level again.",win:"You must win 8 throws out of 10. If you win 8, 9 or 10 throws, you win the level and go to the next level. If you break 3 bottles, you lose the level immediately, even if the 10 throws are not finished, and you retry the same level.",badges:"Every 3 levels you win, you get a Royal Badge. You can see all your badges in Achievements. You can choose any level you unlocked in Levels. Locked levels open only after you win the level before them.",sound:"Use the 🔊 button to mute / unmute the music. The slider next to it is for music only. Use the 🎮 slider for game sounds only, like break and applause sounds.",tips:"Don't rush - watch the needle. You only have 2 breaks allowed, so don't risk it."},
+ar:{goal:"ارمِ القارورة وأنزلها في المنطقة الخضراء. في كل مستوى عندك 10 رميات، لازم تفوز بـ 8 رميات على الأقل عشان تنتقل للمستوى اللي بعده.",play:"اضغط واستمر بالضغط على الشاشة. الإبرة ستتحرك يمين ويسار، اتركها لترمي القارورة.",power:"في الأسفل شريط ملون. المنطقة الخضراء في المنتصف هي الهدف. حاول توقف الإبرة البيضاء داخل المنطقة الخضراء. إذا كانت الإبرة داخل الخضراء، تفوز بالرمية. وإذا كانت خارجها، القارورة تنكسر وتخسر قلب.",wind:"من المستوى 11 تظهر الرياح. انظر للدائرة البيضاء والشريط الأزرق / البرتقالي. إذا كان السهم يشير لليسار، صوّب لليمين قليلاً. وإذا كان يشير لليمين، صوّب لليسار قليلاً. إذا ما فيه رياح، صوّب في المنتصف. كلما كان الرقم أكبر، كانت الرياح أقوى.",hearts:"كل مستوى يبدأ بـ 3 قلوب. إذا كسرت قارورة تخسر قلب واحد. مسموح لك تكسر قارورتين فقط. إذا كسرت القارورة الثالثة، تخسر كل القلوب وتخسر المستوى، وترجع تلعب نفس المستوى من جديد.",win:"لازم تفوز بـ 8 رميات من 10. إذا فزت بـ 8 أو 9 أو 10 رميات، تفوز بالمستوى وتنتقل للمستوى التالي. إذا كسرت 3 قوارير، تخسر المستوى فوراً، حتى لو ما خلصت الـ 10 رميات، وتعيد نفس المستوى.",badges:"كل 3 مستويات تكملها، تحصل على وسام ملكي. يمكنك رؤية كل الأوسمة التي حصلت عليها في الإنجازات. اختر أي مستوى غير مقفل في المستويات. المستويات المقفلة تفتح فقط بعد أن تفوز بالمستوى الذي قبلها.",sound:"استخدم زر 🔊 لكتم / تشغيل الموسيقى. الشريط بجانبه للموسيقى فقط. واستخدم شريط 🎮 لأصوات اللعبة فقط، مثل صوت الكسر والتصفيق.",tips:"لا تستعجل - راقب الإبرة. عندك فرصتين للكسر فقط، فلا تخاطر."},
+fr:{goal:"Lancez la bouteille dans la zone verte. 10 lancers par niveau, il faut 8 réussites pour passer au niveau suivant.",play:"Appuyez et MAINTENEZ n'importe où. L'aiguille bouge. Relâchez pour lancer.",power:"En bas, il y a une barre colorée. La zone VERTE au centre est la cible. Aiguille dans le vert = lancer gagné. Sinon la bouteille casse et vous perdez un coeur.",wind:"À partir du niveau 11, le vent apparaît. Flèche à GAUCHE = visez à DROITE. Flèche à DROITE = visez à GAUCHE. Pas de vent = visez au CENTRE.",hearts:"Chaque niveau commence avec 3 coeurs. Bouteille cassée = 1 coeur perdu. 3 bouteilles cassées = niveau perdu immédiatement, vous recommencez le même niveau.",win:"Vous devez gagner 8 lancers sur 10. 8, 9 ou 10 réussites = niveau gagné. 3 casses = niveau perdu immédiatement.",badges:"Tous les 3 niveaux gagnés, vous recevez un Badge Royal.",sound:"Utilisez 🔊 pour la musique, et 🎮 pour les sons du jeu.",tips:"Ne vous pressez pas - regardez l'aiguille. 2 casses autorisées seulement."},
+es:{goal:"Lanza la botella en la zona verde. 10 lanzamientos por nivel, necesitas 8 aciertos para pasar.",play:"Mantén presionado en cualquier parte. La aguja se mueve. Suelta para lanzar.",power:"Abajo hay una barra de colores. La zona VERDE en el centro es el objetivo. Aguja en verde = acierto. Fuera = botella rota y pierdes un corazón.",wind:"Desde el nivel 11 aparece el viento. Flecha a la IZQUIERDA = apunta a la DERECHA. Flecha a la DERECHA = apunta a la IZQUIERDA. Sin viento = apunta al CENTRO.",hearts:"Cada nivel empieza con 3 corazones. Botella rota = 1 corazón menos. 3 rotas = pierdes el nivel de inmediato y repites el mismo nivel.",win:"Debes ganar 8 de 10 lanzamientos. 8, 9 o 10 aciertos = nivel ganado. 3 rotas = nivel perdido de inmediato.",badges:"Cada 3 niveles ganados, recibes una Medalla Real.",sound:"Usa 🔊 para la música, y 🎮 para los sonidos del juego.",tips:"No te apresures - mira la aguja. Solo 2 rotas permitidas."},
+de:{goal:"Wirf die Flasche in die grüne Zone. 10 Würfe pro Level, du brauchst 8 Treffer zum Weiterkommen.",play:"Halte irgendwo gedrückt. Die Nadel bewegt sich. Loslassen zum Werfen.",power:"Unten ist eine bunte Leiste. Die GRÜNE Zone in der Mitte ist das Ziel. Nadel im Grünen = Treffer. Draußen = Flasche kaputt und 1 Herz weg.",wind:"Ab Level 11 gibt es Wind. Pfeil nach LINKS = ziele nach RECHTS. Pfeil nach RECHTS = ziele nach LINKS. Kein Wind = ziele in die MITTE.",hearts:"Jedes Level startet mit 3 Herzen. Flasche kaputt = 1 Herz weg. 3 kaputte Flaschen = Level sofort verloren, gleiches Level nochmal.",win:"Du musst 8 von 10 Würfen gewinnen. 8, 9 oder 10 Treffer = Level gewonnen. 3 Brüche = Level sofort verloren.",badges:"Alle 3 gewonnenen Level = ein Königliches Abzeichen.",sound:"Mit 🔊 die Musik, mit 🎮 die Spielgeräusche.",tips:"Nicht hetzen - Nadel beobachten. Nur 2 Brüche erlaubt."},
+tr:{goal:"Şişeyi yeşil bölgeye at. Her seviyede 10 atış var, geçmek için 8 başarı gerek.",play:"Ekranda herhangi bir yere BASILI tut. İğne hareket eder. Bırakarak at.",power:"Altta renkli bir çubuk var. Ortadaki YEŞİL bölge hedeftir. İğne yeşilde = başarılı. Dışında = şişe kırılır ve 1 kalp gider.",wind:"11. seviyeden itibaren rüzgar çıkar. Ok SOLA bakıyorsa SAĞA nişan al. Ok SAĞA bakıyorsa SOLA nişan al. Rüzgar yoksa MERKEZE nişan al.",hearts:"Her seviye 3 kalple başlar. Şişe kırılırsa 1 kalp gider. 3 kırık = seviyeyi hemen kaybedersin, aynı seviyeyi tekrar oynarsın.",win:"10 atışta 8 başarı kazanmalısın. 8, 9 veya 10 başarı = seviyeyi kazandın. 3 kırık = seviyeyi hemen kaybettin.",badges:"Kazandığın her 3 seviyede bir Kraliyet Rozeti alırsın.",sound:"🔊 ile müzik, 🎮 ile oyun sesleri.",tips:"Acele etme - iğneyi izle. Sadece 2 kırığa izin var."}
+};
+var HELP_TITLES={
+en:["🎯 1. Goal","👆 2. How to Play","🎯 3. Power Bar","🌬️ 4. Wind Bars - From Level 11","❤️ 5. Hearts","🏆 6. Win / Lose","👑 7. Badges & Levels","🔊 8. Sound","💡 9. Quick Tip"],
+ar:["🎯 1. الهدف","👆 2. كيف تلعب؟","🎯 3. شريط القوة","🌬️ 4. أشرطة الرياح - من المستوى 11","❤️ 5. القلوب","🏆 6. الفوز والخسارة","👑 7. النياشين والمستويات","🔊 8. الصوت","💡 9. نصيحة سريعة"],
+fr:["🎯 1. Objectif","👆 2. Comment Jouer","🎯 3. Barre de Puissance","🌬️ 4. Vent - Dès le Niveau 11","❤️ 5. Coeurs","🏆 6. Gagner / Perdre","👑 7. Badges & Niveaux","🔊 8. Son","💡 9. Astuce"],
+es:["🎯 1. Objetivo","👆 2. Cómo Jugar","🎯 3. Barra de Potencia","🌬️ 4. Viento - Desde el Nivel 11","❤️ 5. Corazones","🏆 6. Ganar / Perder","👑 7. Medallas y Niveles","🔊 8. Sonido","💡 9. Consejo Rápido"],
+de:["🎯 1. Ziel","👆 2. So Spielen","🎯 3. Power-Leiste","🌬️ 4. Wind - Ab Level 11","❤️ 5. Herzen","🏆 6. Gewinnen / Verlieren","👑 7. Abzeichen & Level","🔊 8. Ton","💡 9. Schneller Tipp"],
+tr:["🎯 1. Hedef","👆 2. Nasıl Oynanır","🎯 3. Güç Çubuğu","🌬️ 4. Rüzgar - 11. Seviyeden İtibaren","❤️ 5. Kalpler","🏆 6. Kazan / Kaybet","👑 7. Rozetler ve Seviyeler","🔊 8. Ses","💡 9. Hızlı İpucu"]
+};
+function updateHelpTexts(){
+  var h=HELP_TEXT[lang]||HELP_TEXT.en;
+  var titles=HELP_TITLES[lang]||HELP_TITLES.en;
+  document.getElementById('helpTitle').innerText=t('helpTitle');
+  document.getElementById('helpClose').innerText=t('helpClose');
+  document.getElementById('helpGoal').innerText=h.goal;
+  document.getElementById('helpPlay').innerText=h.play;
+  document.getElementById('helpPower').innerText=h.power;
+  document.getElementById('helpWind').innerText=h.wind;
+  document.getElementById('helpHearts').innerText=h.hearts;
+  document.getElementById('helpWin').innerText=h.win;
+  document.getElementById('helpBadges').innerText=h.badges;
+  document.getElementById('helpSound').innerText=h.sound;
+  document.getElementById('helpTips').innerText=h.tips;
+  var cards=document.querySelectorAll('.helpCard h3');
+  titles.forEach(function(tt,i){ if(cards[i]) cards[i].innerText=tt; });
+  var modal=document.getElementById('helpModal');
+  if(modal) modal.dir=(lang==='ar'?'rtl':'ltr');
 }
-function windMaxFor(l){ if(l<11) return 0; if(l==11) return 2.0; if(l<=13) return 3.0; if(l<=15) return 4.0; return 5.0; }
-function newWind(){
-  if(level<11){ currentWindDir=0; currentWindPower=0; return; }
-  let max=windMaxFor(level);
-  currentWindPower = parseFloat((Math.random()*(max-1)+1).toFixed(1));
-  let r=Math.random();
-  if(r<0.2){ currentWindDir=0; currentWindPower=0; }
-  else if(r<0.6){ currentWindDir=-1; }
-  else { currentWindDir=1; }
-  updateWindUI();
-}
+document.getElementById('helpBtn').onclick=function(e){ if(e) e.stopPropagation(); updateHelpTexts(); document.getElementById('helpModal').style.display='flex'; };
+document.getElementById('helpClose').onclick=function(){ document.getElementById('helpModal').style.display='none'; };
+// --- النقطة 3: تكبير فقرة تعليمات ---
+function closeHelpZoom(){ document.getElementById('helpZoom').classList.remove('show'); document.getElementById('helpZoom').style.display='none'; }
+document.querySelectorAll('.helpCard').forEach(function(card){
+  card.onclick=function(e){ e.stopPropagation(); var h3=card.querySelector('h3'); var p=card.querySelector('p'); document.getElementById('helpZoomTitle').innerText=h3?h3.innerText:''; document.getElementById('helpZoomText').innerText=p?p.innerText:''; var z=document.getElementById('helpZoom'); z.style.display='flex'; z.classList.add('show'); };
+});
+document.getElementById('helpZoom').onclick=function(){ closeHelpZoom(); };
+var ROYAL_BADGES=[
+  {emoji:'🥉', name:'Bronze Royal - برونزي ملكي', color:'#cd7f32', desc:'First Crown - أول تاج'},
+  {emoji:'🥈', name:'Silver Royal - فضي ملكي', color:'#c0c0c0', desc:'Silver Crown - تاج فضي'},
+  {emoji:'🥇', name:'Gold Royal - ذهبي ملكي', color:'#ffd700', desc:'Gold Crown - تاج ذهبي'},
+  {emoji:'💎', name:'Diamond Royal - ألماسي ملكي', color:'#00e5ff', desc:'Diamond Crown - تاج ألماسي'},
+  {emoji:'👑', name:'King Crown - تاج الملك', color:'#ffcc00', desc:'King - الملك'},
+  {emoji:'👑👑', name:'Emperor - إمبراطور', color:'#ff00ff', desc:'Emperor - إمبراطور'},
+  {emoji:'🌟👑', name:'Legend King - الملك الأسطوري', color:'#ffaa00', desc:'Legend - أسطوري'},
+  {emoji:'🔥👑', name:'Fire Emperor - إمبراطور النار', color:'#ff4500', desc:'Fire Emperor'},
+  {emoji:'💠👑', name:'Crystal King - ملك الكريستال', color:'#00ffff', desc:'Crystal King'},
+  {emoji:'✨👑✨', name:'Eternal King - الملك الخالد', color:'#ffffff', desc:'Eternal - الخالد'}
+];
+function getRoyalBadge(n){ return ROYAL_BADGES[(n-1) % ROYAL_BADGES.length]; }
+function needFor(l){ return 8; }function speedFor(l){ if(l<=1) return 1.0; if(l==2) return 1.25; if(l==3) return 1.45; if(l==4) return 1.60; if(l<=10) return 1.75; if(l<=20) return 1.90; if(l<=30) return 2.05; return 2.20; }
+function greenFor(l){ var widths={1:20,2:16,3:12,4:10,5:9,6:8,7:7,8:6,9:5,10:4,11:4,12:4,13:3.8,14:3.8,15:3.5,16:3.5,17:3.2,18:3.2,19:3,20:3,21:2.8,22:2.8,23:2.7,24:2.7,25:2.6,26:2.6,27:2.5,28:2.5,29:2.4,30:2.4,31:2.3,32:2.3,33:2.2,34:2.2,35:2.1,36:2.1,37:2.0,38:2.0,39:1.9,40:1.9}; var w=widths[l]||3; return {min:50-w/2, max:50+w/2, width:w}; }
+function windMaxFor(l){ if(l<11) return 0; if(l==11) return 2.0; if(l<=13) return 3.0; if(l<=15) return 4.0; if(l<=20) return 5.0; if(l<=30) return 6.0; return 7.0; }
+function newWind(){ if(level<11){ currentWindDir=0; currentWindPower=0; return; } var max=windMaxFor(level); currentWindPower=parseFloat((Math.random()*(max-1)+1).toFixed(1)); var r=Math.random(); if(level>=21){ currentWindDir = r<0.5 ? -1 : 1; } else if(r<0.2){ currentWindDir=0; currentWindPower=0; } else if(r<0.6){ currentWindDir=-1; } else { currentWindDir=1; } updateWindUI();showTutorial(); }
 function updateWindUI(){
-  let circle=document.getElementById('windCircle'), arrow=document.getElementById('windArrowIcon'), num=document.getElementById('windNum'), hint=document.getElementById('windHintTxt');
-  let wrap=document.getElementById('windWrap'), fill=document.getElementById('windFill'), arrowBar=document.getElementById('windArrowBar');
-  let isWindy = level>=11;
+  var circle=document.getElementById('windCircle'), arrow=document.getElementById('windArrowIcon'), num=document.getElementById('windNum'), hint=document.getElementById('windHintTxt');
+  var wrap=document.getElementById('windWrap'), fill=document.getElementById('windFill'), arrowBar=document.getElementById('windArrowBar');
+  var isWindy = level>=11;
   if(isWindy){ game.classList.add('windyRoom'); } else { game.classList.remove('windyRoom'); }
-  document.getElementById('roomWindow').style.display = 'none';
-  document.getElementById('tableTint').style.display = 'none';
+  document.getElementById('roomWindow').style.display='none';
+  document.getElementById('tableTint').style.display='none';
   if(level<11){ circle.style.display='none'; hint.style.display='none'; wrap.style.display='none'; arrowBar.style.display='none'; return; }
   circle.style.display='block'; hint.style.display='block'; wrap.style.display='block'; arrowBar.style.display='block';
-  if(currentWindPower<=2) circle.style.borderColor='#fff';
-  else if(currentWindPower<=4) circle.style.borderColor='#ffd700';
-  else circle.style.borderColor='#22c55e';
-  num.innerText = currentWindPower.toFixed(1);
-  let pos = 50 + currentWindDir * currentWindPower * 8;
-  arrowBar.style.left = (7.5 + pos*0.85) + '%';
-  if(currentWindDir==0){
-    arrow.innerText='•'; arrow.style.transform='translate(-50%,-50%) rotate(0deg)'; arrow.style.color='#94a3b8';
-    hint.innerText='💨 '+t('windCalm')+' - 0.0';
-    fill.style.left='50%'; fill.style.width='0%'; fill.style.background='#94a3b8';
-  } else if(currentWindDir==-1){
-    arrow.innerText='➤'; arrow.style.transform='translate(-50%,-50%) rotate(180deg)'; arrow.style.color='#ef4444';
-    hint.innerText='💨 '+t('windLeft')+' - '+currentWindPower.toFixed(1);
-    let w = currentWindPower*8;
-    fill.style.left=(50-w)+'%'; fill.style.width=w+'%'; fill.style.background='#38bdf8';
-  } else {
-    arrow.innerText='➤'; arrow.style.transform='translate(-50%,-50%) rotate(0deg)'; arrow.style.color='#ef4444';
-    hint.innerText='💨 '+t('windRight')+' - '+currentWindPower.toFixed(1);
-    let w = currentWindPower*8;
-    fill.style.left='50%'; fill.style.width=w+'%'; fill.style.background='#fb923c';
-  }
+  if(currentWindPower<=2) circle.style.borderColor='#fff'; else if(currentWindPower<=4) circle.style.borderColor='#ffd700'; else circle.style.borderColor='#22c55e';
+  num.innerText=currentWindPower.toFixed(1);
+  var pos=50+currentWindDir*currentWindPower*8;
+  arrowBar.style.left=(7.5+pos*0.85)+'%';
+  if(currentWindDir==0){ arrow.innerText='•'; arrow.style.transform='translate(-50%,-50%) rotate(0deg)'; arrow.style.color='#94a3b8'; hint.innerText='💨 '+t('windCalm')+' - 0.0'; fill.style.left='50%'; fill.style.width='0%'; fill.style.background='#94a3b8'; }
+  else if(currentWindDir==-1){ arrow.innerText='➤'; arrow.style.transform='translate(-50%,-50%) rotate(180deg)'; arrow.style.color='#ef4444'; hint.innerText='💨 '+t('windLeft')+' - '+currentWindPower.toFixed(1); var w=currentWindPower*8; fill.style.left=(50-w)+'%'; fill.style.width=w+'%'; fill.style.background='#38bdf8'; }
+  else { arrow.innerText='➤'; arrow.style.transform='translate(-50%,-50%) rotate(0deg)'; arrow.style.color='#ef4444'; hint.innerText='💨 '+t('windRight')+' - '+currentWindPower.toFixed(1); var w2=currentWindPower*8; fill.style.left='50%'; fill.style.width=w2+'%'; fill.style.background='#fb923c'; }
 }
-let audioCtx=null;
-function ensureAudio(){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state=='suspended') audioCtx.resume(); }catch(e){} }
-function beep(f,d,type,v,delay){ if(!audioCtx) return; setTimeout(()=>{ try{ let o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.value=v||0.2; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d); o.stop(audioCtx.currentTime+d); }catch(e){} },delay||0); }
-function playSuccess(){ beep(523,.15,'sine',.25); beep(784,.25,'sine',.25,120); }
-function playBreak(){
+var audioCtx=null, masterGain=null, softFilter=null;
+function ensureAudio(){ try{ if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); softFilter=audioCtx.createBiquadFilter(); softFilter.type='lowpass'; softFilter.frequency.value=2400; softFilter.Q.value=0.5; masterGain=audioCtx.createGain(); masterGain.gain.value=0.45*masterVolume; softFilter.connect(masterGain); masterGain.connect(audioCtx.destination); } if(audioCtx.state=='suspended') audioCtx.resume(); if(masterGain) masterGain.gain.value=0.45*masterVolume; }catch(e){} }
+var musicVolume = masterVolume;
+var gameVolume = 0.70;
+try{ var gv = parseFloat(safeGet('bottle_game_volume')); if(!isNaN(gv)){ gameVolume = gv; } }catch(e){}
+
+function setVolume(v){
+  musicVolume = v;
+  masterVolume = v;
+  safeSet('bottle_volume', String(v));
+  if(masterGain) masterGain.gain.value = 0.45 * v;
+  var l = document.getElementById('volLabel');
+  if(l) l.innerText = Math.round(v*100) + '%';
+  var btn = document.getElementById('musicBtn');
+  if(btn){ if(v==0) btn.innerText='🔇 OFF'; else if(musicOn) btn.innerText='🔊 ON'; }
+}
+
+function setGameVolume(v){
+  gameVolume = v;
+  safeSet('bottle_game_volume', String(v));
+  try{ sndDrum.volume = 0.8 * v; }catch(e){}
+  try{ sndCymbal.volume = 0.6 * v; }catch(e){}
+  try{ sndBravo.volume = 1.0 * v; }catch(e){}
+  try{ sndOh.volume = 1.0 * v; }catch(e){}
+  var ids = ['snd-throw','snd-cymbal','snd-bravo','snd-oh','snd-glass','medalSound'];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.volume = v;
+  });
+  var l = document.getElementById('gameVolLabel');
+  if(l) l.innerText = Math.round(v*100) + '%';
+}
+function playCleanPiano(f,d,v){
   if(!audioCtx) return;
   try{
-  let len=audioCtx.sampleRate*0.35, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), data=buf.getChannelData(0);
-  for(let i=0;i<len;i++){ data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2); }
-  let src=audioCtx.createBufferSource(); src.buffer=buf;
-  let bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2200; bp.Q.value=0.8;
-  let g=audioCtx.createGain(); g.gain.value=0.9;
-  src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start();
-  for(let i=0;i<10;i++){ let f=1800+Math.random()*2800; beep(f,0.08+Math.random()*0.12,'triangle',0.08,i*40+Math.random()*60); }
-  beep(120,.3,'sawtooth',.12,80);
+    var tt=audioCtx.currentTime;
+    var g=audioCtx.createGain();
+    g.gain.setValueAtTime(0,tt);
+    g.gain.linearRampToValueAtTime(v, tt+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0008, tt+d);
+    g.connect(softFilter);
+    var o1=audioCtx.createOscillator(); o1.type='sine'; o1.frequency.value=f;
+    var g1=audioCtx.createGain(); g1.gain.value=1.0;
+    o1.connect(g1); g1.connect(g);
+    var o2=audioCtx.createOscillator(); o2.type='triangle'; o2.frequency.value=f*2;
+    var g2=audioCtx.createGain(); g2.gain.value=0.12;
+    o2.connect(g2); g2.connect(g);
+    var o3=audioCtx.createOscillator(); o3.type='sine'; o3.frequency.value=f*3;
+    var g3=audioCtx.createGain(); g3.gain.value=0.04;
+    o3.connect(g3); g3.connect(g);
+    o1.start(tt); o2.start(tt); o3.start(tt);
+    o1.stop(tt+d+0.05); o2.stop(tt+d+0.05); o3.stop(tt+d+0.05);
   }catch(e){}
 }
-function playThrow(){ beep(200,.1,'sine',.15); beep(400,.15,'sine',.15,80); }
-function playApplause(){ for(let i=0;i<12;i++){ beep(1000+Math.random()*500,.05,'square',.06,i*120); } beep(523,.2,'sine',.25,200); beep(659,.2,'sine',.25,400); beep(784,.4,'sine',.25,600); }
-const MUSICS=[
-  {name:'Chill', tempo:600, type:'triangle', notes:[262,330,392,523,392,330,262,294]},
-  {name:'Happy', tempo:420, type:'sine', notes:[523,659,784,659,523,659,784,1046]},
-  {name:'Epic', tempo:500, type:'sawtooth', notes:[220,262,330,392,440,392,330,262]},
-  {name:'Retro', tempo:350, type:'square', notes:[440,440,494,523,494,440,392,330]},
-  {name:'Dreamy', tempo:700, type:'sine', notes:[392,440,523,587,659,587,523,440]},
-  {name:'Jazz Night', tempo:550, type:'triangle', notes:[262,311,349,392,466,392,349,311]},
-  {name:'Adventure', tempo:450, type:'sawtooth', notes:[330,392,440,523,440,392,330,294]},
-  {name:'Calm Piano', tempo:800, type:'sine', notes:[261,293,329,349,392,440,493,523]},
-  {name:'Party', tempo:300, type:'square', notes:[523,523,659,659,784,784,659,523]},
-  {name:'Mystery', tempo:650, type:'triangle', notes:[220,233,262,277,311,330,349,392]},
-];
+function playPianoNote(f,d,v,delay,pan){
+  if(!audioCtx) return;
+  setTimeout(function(){
+    try{
+      var tt=audioCtx.currentTime;
+      var g=audioCtx.createGain();
+      g.gain.setValueAtTime(0,tt);
+      g.gain.linearRampToValueAtTime(v||0.045, tt+0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, tt+d);
+      var panner = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+      if(panner){ panner.pan.value=pan||0; g.connect(panner); panner.connect(softFilter); } else { g.connect(softFilter); }
+      var delayNode=audioCtx.createDelay(0.5); delayNode.delayTime.value=0.32;
+      var fb=audioCtx.createGain(); fb.gain.value=0.28;
+      var wet=audioCtx.createGain(); wet.gain.value=0.18;
+      g.connect(delayNode); delayNode.connect(fb); fb.connect(delayNode); delayNode.connect(wet); wet.connect(softFilter);
+      var oscData=[{type:'sine',mult:1,vol:1.0},{type:'triangle',mult:2,vol:0.18},{type:'sine',mult:0.5,vol:0.35},{type:'sine',mult:3,vol:0.05}];
+      oscData.forEach(function(o){ var osc=audioCtx.createOscillator(); osc.type=o.type; osc.frequency.value=f*o.mult; var og=audioCtx.createGain(); og.gain.value=o.vol; osc.connect(og); og.connect(g); osc.start(tt); osc.stop(tt+d+0.1); });
+    }catch(e){}
+  }, delay||0);
+}
+function playBadgeJingle(){
+  if(!audioCtx) return;
+  ensureAudio();
+  var seq=[{f:523,d:0.35,delay:0,v:0.07},{f:659,d:0.35,delay:250,v:0.07},{f:784,d:0.35,delay:500,v:0.07},{f:1046,d:0.9,delay:750,v:0.08},{f:784,d:0.4,delay:1700,v:0.05},{f:1046,d:0.6,delay:1950,v:0.05}];
+  seq.forEach(function(n){ playPianoNote(n.f,n.d,n.v,n.delay,0); });
+}
+function playVictoryChime(){
+  if(!audioCtx) return;
+  ensureAudio();
+  try{
+    var tt=audioCtx.currentTime;
+    [523,587,659,784,880,1046].forEach(function(f,i){
+      var t2=tt+i*0.12;
+      var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=f;
+      var g=audioCtx.createGain(); g.gain.setValueAtTime(0,t2); g.gain.linearRampToValueAtTime(0.06,t2+0.03); g.gain.exponentialRampToValueAtTime(0.001,t2+1.0);
+      o.connect(g); g.connect(softFilter); o.start(t2); o.stop(t2+1.1);
+    });
+    [1046,1318,1568].forEach(function(f,i){
+      var t2=tt+0.7+i*0.28;
+      var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=f;
+      var g=audioCtx.createGain(); g.gain.setValueAtTime(0,t2); g.gain.linearRampToValueAtTime(0.07,t2+0.02); g.gain.exponentialRampToValueAtTime(0.001,t2+1.4);
+      o.connect(g); g.connect(softFilter); o.start(t2); o.stop(t2+1.5);
+    });
+  }catch(e){}
+}
+function playPad(f,d,v){
+  if(!audioCtx) return;
+  try{ var tt=audioCtx.currentTime; var g=audioCtx.createGain(); g.gain.setValueAtTime(0,tt); g.gain.linearRampToValueAtTime(v||0.012, tt+0.6); g.gain.linearRampToValueAtTime(0, tt+d); [1,1.5,2].forEach(function(m){ var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=f*m; var og=audioCtx.createGain(); og.gain.value=0.33; o.connect(og); og.connect(g); o.start(tt); o.stop(tt+d); }); g.connect(softFilter); }catch(e){}
+}
+function playSoftDrum(){
+  if(!audioCtx) return;
+  try{ var tt=audioCtx.currentTime; var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(110,tt); o.frequency.exponentialRampToValueAtTime(45, tt+0.14); var g=audioCtx.createGain(); g.gain.setValueAtTime(0.025,tt); g.gain.exponentialRampToValueAtTime(0.001, tt+0.14); o.connect(g); g.connect(softFilter); o.start(tt); o.stop(tt+0.15); }catch(e){}
+}
+function playSuccess(){ playPianoNote(262,.5,.06,0); playPianoNote(392,.7,.06,150); }
+function playBreak(){
+  // صوت كسر زجاج واضح وقوي - النقطة 7
+  try{
+    var gEl=document.getElementById('snd-glass');
+    if(gEl){ gEl.volume=gameVolume; gEl.currentTime=0; gEl.play().catch(function(){}); }
+  }catch(e){}
+  if(!audioCtx) return;
+  try{
+    // كسر أول قوي
+    var len=audioCtx.sampleRate*0.45, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), data=buf.getChannelData(0);
+    for(var i=0;i<len;i++){ data[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.2); }
+    var src=audioCtx.createBufferSource(); src.buffer=buf;
+    var hp=audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=1800;
+    var bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3200; bp.Q.value=0.7;
+    var g=audioCtx.createGain(); g.gain.value=0.55;
+    src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(softFilter); src.start();
+    // تكسيرات صغيرة بعدها
+    [0.08,0.18,0.30].forEach(function(dly){
+      setTimeout(function(){
+        try{
+          var l2=audioCtx.sampleRate*0.12, b2=audioCtx.createBuffer(1,l2,audioCtx.sampleRate), d2=b2.getChannelData(0);
+          for(var j=0;j<l2;j++){ d2[j]=(Math.random()*2-1)*Math.pow(1-j/l2,2); }
+          var s2=audioCtx.createBufferSource(); s2.buffer=b2;
+          var bp2=audioCtx.createBiquadFilter(); bp2.type='bandpass'; bp2.frequency.value=4200; bp2.Q.value=1.2;
+          var g2=audioCtx.createGain(); g2.gain.value=0.35;
+          s2.connect(bp2); bp2.connect(g2); g2.connect(softFilter); s2.start();
+        }catch(e2){}
+      }, dly*1000);
+    });
+  }catch(e){}
+}
+function playApplause(){ playVictoryChime(); }
+var FUR_ELISE_NOTES=[659,622,659,622,659,494,587,523,440,262,330,440,494,330,415,494,523,330,659,415,494,523,330,659,622,659,622,659,494,587,523,440,262,330,440,494,330,523,494,440,349,330,311,262,494,330,415,494,523,330,659,415,494,523,330,659,622,659,622,659,494,587,523,440,262,330,440,494,330,415,494,523,330,659,415,494,523,330,659,622,659,622,659,494,587,523,440,262,330,440,494,330,415,494,523,330,659,415,494,523,330,659];
+var MUSICS=[];
+var sndDrum = new Audio('drum-throw.mp3');
+var sndCymbal = new Audio('cymbal-success.mp3');
+var sndBravo = new Audio('crowd-bravo.mp3');
+var sndOh = new Audio('crowd-oh.mp3');
+// --- النقطة 5: تخفيف الأصوات ---
+sndDrum.volume=0.8*gameVolume; // drum-throw -20%
+sndCymbal.volume=0.4*gameVolume; // cymbal -40%
+try{ document.getElementById('snd-throw').volume=0.8*gameVolume; document.getElementById('snd-cymbal').volume=0.4*gameVolume; }catch(e){}
+sndDrum.preload='auto'; sndCymbal.preload='auto'; sndBravo.preload='auto'; sndOh.preload='auto';
 function startMusicWithTempo(){
-  if(musicTimer) clearInterval(musicTimer);
-  let i=0; let m=MUSICS[musicIdx];
-  musicTimer=setInterval(()=>{ if(musicOn && audioCtx){ beep(m.notes[i % m.notes.length], .35, m.type, .05); if(i%4==0) beep(m.notes[0]/2, .4, 'sine', .04); i++; } }, m.tempo);
+  if(musicTimer){ clearInterval(musicTimer); musicTimer=null; }
+  if(!musicOn) return;
+  ensureAudio();
+  if(!audioCtx) return;
+  var melody = [523,659,784,1046,784,659,523,659,784,1046,1318,1046,784,659];
+  var idx = 0;
+  function playStep(){
+    if(!musicOn) return;
+    var f = melody[idx % melody.length];
+    playPianoNote(f, 0.9, 0.06, 0, 0);
+    idx++;
+  }
+  playStep();
+  musicTimer = setInterval(playStep, 450);
 }
 function musicForLevel(){
-  musicIdx = (level-1) % 10;
-  let sel=document.getElementById('musicSelect');
-  if(sel) sel.value = String(musicIdx);
+  if(musicTimer) return;
   if(musicOn) startMusicWithTempo();
 }
-function showConfetti(){ let c=document.getElementById('confetti'); c.innerHTML=''; c.style.display='block'; let colors=['#ff0','#f00','#0f0','#00f','#f0f','#0ff','#ffd700','#06b6d4','#ec4899']; for(let i=0;i<60;i++){ let d=document.createElement('div'); d.className='conf'; d.style.left=Math.random()*100+'%'; d.style.background=colors[i%colors.length]; d.style.animationDelay=(Math.random()*0.8)+'s'; c.appendChild(d); } setTimeout(()=>c.style.display='none',3000); }
-function showBadge(){ let m=document.getElementById('badgeModal'); document.getElementById('badgeTitle').innerText='🏅 '+t('badge'); document.getElementById('badgeText').innerText=t('badgeText')+'\n'+playerName+' - Level '+level; document.getElementById('badgeBtn').innerText=t('cont'); m.style.display='flex'; playApplause(); showConfetti(); }
-document.getElementById('badgeBtn').onclick=(e)=>{ e.stopPropagation(); document.getElementById('badgeModal').style.display='none'; };
+function showConfetti(){ var c=document.getElementById('confetti'); c.innerHTML=''; c.style.display='block'; var colors=['#ff0','#f00','#0f0','#00f','#f0f','#0ff','#ffd700','#06b6d4','#ec4899']; for(var i=0;i<60;i++){ var d=document.createElement('div'); d.className='conf'; d.style.left=Math.random()*100+'%'; d.style.background=colors[i%colors.length]; d.style.animationDelay=(Math.random()*0.8)+'s'; c.appendChild(d); } setTimeout(function(){c.style.display='none';},3000); }
+// --- النقطة 6ب: إيقاف باقي الأصوات والمؤشرات مع النيشان ---
+function pauseOtherSoundsForBadge(){
+  try{ sndDrum.pause(); }catch(e){}
+  try{ sndCymbal.pause(); }catch(e){}
+  try{ sndBravo.pause(); sndBravo.currentTime=0; }catch(e){}
+  try{ sndOh.pause(); sndOh.currentTime=0; }catch(e){}
+  try{ var c=document.getElementById('snd-cymbal'); if(c) c.pause(); }catch(e){}
+  try{ var o=document.getElementById('snd-oh'); if(o) o.pause(); }catch(e){}
+  try{ var b=document.getElementById('snd-bravo'); if(b) b.pause(); }catch(e){}
+  if(musicTimer){ clearInterval(musicTimer); musicTimer=null; }
+  if(timer){ clearInterval(timer); timer=null; }
+  charging=false;
+}
+var BADGES=[
+  {level:3, icon:"🥉", name:"نيشان البرونز"},
+  {level:6, icon:"🥈", name:"نيشان الفضة"},
+  {level:9, icon:"🥇", name:"نيشان الذهب"},
+  {level:12, icon:"🏆", name:"نيشان البطل"},
+  {level:15, icon:"👑", name:"نيشان الملك"},
+  {level:18, icon:"💎", name:"نيشان الماس"},
+  {level:21, icon:"⭐", name:"نيشان الأسطورة"}
+];
+function showMedalBadge(badge, playerName){
+  if(badgeShown) return;
+  badgeShown=true;
+  pauseOtherSoundsForBadge();
+  var popup=document.getElementById("badgePopup");
+  if(!popup) return;
+  var iconEl=document.getElementById("badgePopupIcon");
+  var titleEl=document.getElementById("badgePopupTitle");
+  var playerEl=document.getElementById("badgePopupPlayer");
+  var descEl=document.getElementById("badgePopupDesc");
+  if(iconEl) iconEl.textContent=badge.icon;
+var badgeTitles={3:{en:"Bronze Badge",ar:"نيشان البرونز",fr:"Badge de Bronze",es:"Medalla de Bronce",de:"Bronze-Abzeichen",tr:"Bronz Rozet"},6:{en:"Silver Badge",ar:"نيشان الفضة",fr:"Badge d'Argent",es:"Medalla de Plata",de:"Silber-Abzeichen",tr:"Gümüş Rozet"},9:{en:"Gold Badge",ar:"نيشان الذهب",fr:"Badge d'Or",es:"Medalla de Oro",de:"Gold-Abzeichen",tr:"Altın Rozet"},12:{en:"Champion Badge",ar:"نيشان البطل",fr:"Badge de Champion",es:"Medalla de Campeón",de:"Champion-Abzeichen",tr:"Şampiyon Rozeti"},15:{en:"King Badge",ar:"نيشان الملك",fr:"Badge du Roi",es:"Medalla de Rey",de:"Königs-Abzeichen",tr:"Kral Rozeti"},18:{en:"Diamond Badge",ar:"نيشان الماس",fr:"Badge de Diamant",es:"Medalla de Diamante",de:"Diamant-Abzeichen",tr:"Elmas Rozet"},21:{en:"Legend Badge",ar:"نيشان الأسطورة",fr:"Badge de Légende",es:"Medalla de Leyenda",de:"Legenden-Abzeichen",tr:"Efsane Rozeti"}};
+if(titleEl) titleEl.textContent = (badgeTitles[badge.level]||badgeTitles[3])[lang] || badge.name;
+if(playerEl) playerEl.textContent = t('congrats') + " " + (playerName || t('champ')) + "!";
+if(descEl) descEl.textContent = t('reached1') + " " + badge.level + t('reached2');
+var closeBtn=document.getElementById("badgePopupClose");
+if(closeBtn) closeBtn.textContent = t('cont');
+popup.classList.add("show");
+  showConfetti();
+  playBadgeJingle();
+  var snd=document.getElementById("medalSound");
+if(snd){ try{ snd.volume=gameVolume; snd.currentTime=0; snd.play().catch(function(){}); clearTimeout(window.medalStopTimer); window.medalStopTimer=setTimeout(function(){ snd.pause(); }, 5100); }catch(e){} }
+  saveAchievement({badge:badge.level, emoji:badge.icon, name:badge.name, levels:[badge.level-2,badge.level-1,badge.level], date:new Date().toLocaleDateString(), player:playerName});
+}
+function closeBadge(){
+  clearTimeout(window.medalStopTimer);
+  var popup = document.getElementById("badgePopup");
+  if(popup) popup.classList.remove("show");
+  badgeShown = false;
+  window.blockThrowUntil = Date.now() + 800;
+  charging = false;
+  if(timer){ clearInterval(timer); timer = null; }
+  try{ var m = document.getElementById("medalSound"); if(m) m.pause(); }catch(e){}
+  if(musicOn) startMusicWithTempo();
+}
+function checkBadge(currentLevel, playerName){
+  for(var i=0;i<BADGES.length;i++){
+    if(BADGES[i].level===currentLevel){ showMedalBadge(BADGES[i], playerName); break; }
+  }
+}
+document.getElementById('badgePopupClose').onclick=function(e){ if(e) e.stopPropagation(); closeBadge(); };
+document.getElementById('badgePopup').onclick=function(e){ if(e) e.stopPropagation(); closeBadge(); };
+document.getElementById('badgePopup').addEventListener('touchstart',function(e){ e.stopPropagation(); closeBadge(); },{passive:true});
+function openAchievements(){
+  try{
+    var list=document.getElementById('achList');
+    var arr=getAchievements();
+    var modal=document.getElementById('achModal');
+    modal.style.display='flex';
+    document.getElementById('achTitle').innerText=t('achTitle')+' ('+arr.length+')';
+    if(arr.length==0){ list.innerHTML='<p style="opacity:.8">'+t('achEmpty')+'</p>'; }
+    else{
+      list.innerHTML='';
+      arr.slice().reverse().forEach(function(a){
+        var div=document.createElement('div'); div.className='achItem';
+div.innerHTML='<div style="font-size:52px;line-height:1">'+a.emoji+'</div><div><div style="font-weight:bold;color:#ffd700;font-size:19px">'+a.name+'</div><div style="font-size:14px;opacity:.85">Levels '+a.levels.join(' - ')+' • '+a.player+'</div><div style="font-size:12px;opacity:.6">'+(a.date||'')+'</div></div>';
+div.onclick = function(){ showSingleAch(a); };
+list.appendChild(div);
+      });
+    }
+    document.getElementById('achSub').innerText=playerName+' - '+arr.length+' badges';
+    document.getElementById('achClose').innerText=t('achClose');
+  }catch(e){ alert('Achievements: '+e.message); }
+}
+function showSingleAch(a){
+  var old = document.getElementById('singleAchPopup');
+  if(old) old.remove();
+  var pop = document.createElement('div');
+  pop.id = 'singleAchPopup';
+  pop.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px';
+  pop.innerHTML = '<div style="background:#1a1a1a;border:2px solid gold;border-radius:20px;padding:30px 20px;text-align:center;max-width:360px;width:100%">' +
+    '<div style="font-size:90px">'+a.emoji+'</div>' +
+    '<div style="font-size:26px;font-weight:bold;color:#ffd700;margin:10px 0">'+a.name+'</div>' +
+    '<div style="font-size:17px;opacity:.9">Levels '+a.levels.join(' - ')+'</div>' +
+    '<div style="font-size:15px;opacity:.7;margin:8px 0">'+a.player+' • '+(a.date||'')+'</div>' +
+    '<button onclick="document.getElementById(\'singleAchPopup\').remove()" style="margin-top:15px;padding:10px 25px;border-radius:12px;background:gold;border:none;font-weight:bold;font-size:16px">إغلاق</button></div>';
+  pop.onclick = function(e){ if(e.target===pop) pop.remove(); };
+  document.body.appendChild(pop);
+}
+document.getElementById('achBtn').onclick=function(e){ if(e) e.stopPropagation(); openAchievements(); };
+document.getElementById('achClose').onclick=function(){ document.getElementById('achModal').style.display='none'; };
+function openLevels(){
+  try{
+    var maxL=getMaxLevel();
+    var grid=document.getElementById('levelsGrid'); grid.innerHTML='';
+    document.getElementById('levelsModal').style.display='flex';
+    document.getElementById('levelsTitle').innerText=t('levelsTitle');
+    document.getElementById('levelsSub').innerText=t('levelsSub')+' - Unlocked: '+maxL+' / 40';
+    document.getElementById('levelsClose').innerText=t('close');
+    for(var lv=1; lv<=40; lv++){
+      (function(lv){
+        var btn=document.createElement('button');
+        // النقطة 2: المنجز أخضر، غير المنجز رمادي - زر 20 رمادي لأنه لم ينجز بعد
+        btn.className='levelBtn '+(lv<=maxL ? 'open' : 'locked')+(lv===level?' current':'');
+        btn.innerText= lv<=maxL ? 'Level '+lv : '🔒 '+lv;
+        btn.onclick=function(){
+          if(lv>maxL){ alert(t('levelsLocked')); return; }
+          startLevelChoice=lv;
+          document.getElementById('levelsModal').style.display='none';
+          var inp=document.getElementById('playerName');
+          if(inp && inp.value.trim()){ playerName=inp.value.trim(); saveName(); }
+          startGameFromLevel(lv);
+        };
+        grid.appendChild(btn);
+      })(lv);
+    }
+  }catch(e){ alert(e.message); }
+}
+document.getElementById('levelsBtn').onclick=function(e){ if(e) e.stopPropagation(); openLevels(); };
+document.getElementById('levelsClose').onclick=function(){ document.getElementById('levelsModal').style.display='none'; };
+document.getElementById('homeExitBtn').onclick=function(e){ if(e) e.stopPropagation(); document.getElementById('homeExitTitle').innerText=t('confirmExit'); document.getElementById('homeExitYes').innerText=t('yes'); document.getElementById('homeExitNo').innerText=t('no'); document.getElementById('homeExitConfirm').style.display='flex'; };
+document.getElementById('homeExitNo').onclick=function(){ document.getElementById('homeExitConfirm').style.display='none'; };
+document.getElementById('homeExitYes').onclick=function(){ try{ if(window.close) window.close(); }catch(e){} setTimeout(function(){ document.getElementById('homeExitConfirm').style.display='none'; },200); };
+function updateExitTexts(){
+  document.getElementById('exitMenuTitle').innerText=t('exitTitle');
+  document.getElementById('homeBtn').innerText=t('home');
+  document.getElementById('exitGameBtn').innerText=t('exitGame');
+  document.getElementById('exitCancelBtn').innerText=t('cancel');
+  document.getElementById('exitConfirmTitle').innerText=t('confirmExit');
+  document.getElementById('exitYesBtn').innerText=t('yes');
+  document.getElementById('exitNoBtn').innerText=t('no');
+}
+document.getElementById('exitBtn').onclick=function(e){ e.stopPropagation(); if(badgeShown) return; if(charging && timer){ clearInterval(timer); timer=null; charging=false; power=0; setNeedle(50); } exitShown=true; updateExitTexts(); document.getElementById('exitMenuModal').style.display='flex'; };
+document.getElementById('exitCancelBtn').onclick=function(e){ e.stopPropagation(); document.getElementById('exitMenuModal').style.display='none'; exitShown=false; };
+document.getElementById('homeBtn').onclick=function(e){
+  e.stopPropagation();
+  document.getElementById('exitMenuModal').style.display='none'; exitShown=false;
+  if(musicTimer) clearInterval(musicTimer); musicTimer=null;
+  if(timer){ clearInterval(timer); timer=null; }
+  charging=false; flying=false; gameOverShown=false; badgeShown=false;
+  level=1; success=0; throws=0; lives=3; maxLives=3; power=0;
+  game.style.display='none';
+  document.getElementById('startScreen').style.display='flex';
+  document.getElementById('badgePopup').classList.remove('show');
+  document.getElementById('gameOverModal').style.display='none';
+  loadSavedName();
+};
+document.getElementById('exitGameBtn').onclick=function(e){ e.stopPropagation(); document.getElementById('exitMenuModal').style.display='none'; updateExitTexts(); document.getElementById('exitConfirmModal').style.display='flex'; };
+document.getElementById('exitNoBtn').onclick=function(e){ e.stopPropagation(); document.getElementById('exitConfirmModal').style.display='none'; exitShown=false; };
+document.getElementById('exitYesBtn').onclick=function(e){
+  e.stopPropagation();
+  if(musicTimer) clearInterval(musicTimer);
+  if(timer){ clearInterval(timer); timer=null; }
+  try{ if(window.close) window.close(); }catch(err){}
+  setTimeout(function(){
+    document.getElementById('exitConfirmModal').style.display='none';
+    document.getElementById('exitMenuModal').style.display='none';
+    game.style.display='none';
+    document.getElementById('startScreen').style.display='flex';
+    document.getElementById('badgePopup').classList.remove('show');
+    document.getElementById('gameOverModal').style.display='none';
+    level=1; success=0; throws=0; lives=3;
+  },150);
+};
 function forceReset(){
   if(timer){ clearInterval(timer); timer=null; }
   charging=false; flying=false; gameOverShown=false;
   power=0; dir=1;
-  let bot=document.getElementById('bottle'), brk=document.getElementById('broken'), hand=document.getElementById('hand');
+  var bot=document.getElementById('bottle'), brk=document.getElementById('broken'), hand=document.getElementById('hand');
   bot.style.display='none'; brk.style.display='none'; hand.style.display='block';
+  hand.src='hand-closed.png';
   bot.style.transition='none'; bot.style.bottom='320px'; bot.style.left='50%'; bot.style.transform='translateX(-50%) rotate(0deg)';
   setNeedle(50);
   document.getElementById('msg').style.display='none';
   document.getElementById('hint').style.display='block';
   document.getElementById('gameOverModal').style.display='none';
-  document.getElementById('badgeModal').style.display='none';
+  document.getElementById('badgePopup').classList.remove('show');
+  badgeShown=false;
 }
-document.getElementById('retryBtn').onclick=(e)=>{ e.stopPropagation(); lives=3; success=0; throws=0; forceReset(); newWind(); updateUI(); };
-let musicBar=document.getElementById('musicBar');
-musicBar.addEventListener('mousedown',e=>e.stopPropagation());
-musicBar.addEventListener('mouseup',e=>e.stopPropagation());
-musicBar.addEventListener('click',e=>e.stopPropagation());
-musicBar.addEventListener('touchstart',e=>e.stopPropagation());
-musicBar.addEventListener('touchend',e=>e.stopPropagation());
-document.getElementById('musicBtn').onclick=(e)=>{ e.stopPropagation(); musicOn=!musicOn; document.getElementById('musicBtn').innerText=musicOn?'🔊 ON':'🔇 OFF'; };
-document.getElementById('musicSelect').onclick=(e)=>{ e.stopPropagation(); };
-document.getElementById('musicSelect').onchange=(e)=>{ e.stopPropagation(); musicIdx=parseInt(e.target.value); if(musicOn) startMusicWithTempo(); };
+document.getElementById('retryBtn').onclick=function(e){ e.stopPropagation(); lives=maxLives; success=0; throws=0; forceReset(); newWind(); updateUI(); };
+var musicBar=document.getElementById('musicBar');
+musicBar.addEventListener('mousedown',function(e){e.stopPropagation();});
+musicBar.addEventListener('mouseup',function(e){e.stopPropagation();});
+musicBar.addEventListener('click',function(e){e.stopPropagation();});
+musicBar.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});
+musicBar.addEventListener('touchend',function(e){e.stopPropagation();},{passive:true});
+var musicBtn=document.getElementById('musicBtn');
+musicBtn.onclick=function(){ musicOn=!musicOn; musicBtn.innerText=musicOn?'🔊 ON':'🔇 OFF'; if(musicOn){ ensureAudio(); startMusicWithTempo(); } else { if(musicTimer) clearInterval(musicTimer); musicTimer=null; } };
+document.getElementById('volSlider').addEventListener('input',function(e){ e.stopPropagation(); var v=parseInt(e.target.value)/100; setVolume(v); if(v>0 && !musicOn){ musicOn=true; document.getElementById('musicBtn').innerText='🔊 ON'; startMusicWithTempo(); } });
+document.getElementById('volSlider').addEventListener('click',function(e){ e.stopPropagation(); });
+var gameSlider = document.getElementById('gameVolSlider');
+if(gameSlider){
+  gameSlider.value = Math.round(gameVolume*100);
+  var gl = document.getElementById('gameVolLabel');
+  if(gl) gl.innerText = Math.round(gameVolume*100) + '%';
+  setGameVolume(gameVolume);
+  gameSlider.addEventListener('input', function(e){ e.stopPropagation(); var v = parseInt(e.target.value)/100; setGameVolume(v); });
+  gameSlider.addEventListener('click', function(e){ e.stopPropagation(); });
+  gameSlider.addEventListener('mousedown', function(e){ e.stopPropagation(); });
+  gameSlider.addEventListener('touchstart', function(e){ e.stopPropagation(); }, {passive:true});
+}
+document.getElementById('volSlider').addEventListener('mousedown',function(e){ e.stopPropagation(); });
 function updateUI(){
   document.getElementById('levelTxt').innerText=t('level')+' '+level;
+  if(level>=21){ game.classList.add('room2140'); } else { game.classList.remove('room2140'); }
+  if(level>=21){ game.classList.add('windyRoom'); }
   document.getElementById('scoreTxt').innerText='✅ '+success+' / 10';
-  document.getElementById('needTxt').innerText=t('need')+' '+needFor(level);
-  document.getElementById('hearts').innerText='❤️'.repeat(lives)+'🖤'.repeat(3-lives);
-  let g=greenFor(level); let gz=document.getElementById('greenZone'); gz.style.left=g.min+'%'; gz.style.width=(g.max-g.min)+'%';
-  let bNum = level;
-  let bottleImg=document.getElementById('bottle');
-  bottleImg.onerror=function(){ this.onerror=null; this.src='bottle10.png'; };
-  bottleImg.src='bottle'+bNum+'.png';
-  bottleImg.style.width='95px'; bottleImg.style.height='135px';
+  document.getElementById('hearts').innerText='❤️'.repeat(lives)+'🖤'.repeat(Math.max(0,maxLives-lives));
+  document.getElementById('playerNameTop').innerText='👑 '+playerName;
+  var g=greenFor(level); var gz=document.getElementById('greenZone'); gz.style.left=g.min+'%'; gz.style.width=(g.max-g.min)+'%';
+  var bottleImg=document.getElementById('bottle');
+  bottleImg.src='bottle.png';
+  bottleImg.style.width='90px'; bottleImg.style.height='auto';
   document.getElementById('hint').innerText=t('hint');
   document.getElementById('gameOverTitle').innerText=t('gameOver');
   document.getElementById('gameOverText').innerText=t('gameOverText')+' - Level '+level;
   document.getElementById('retryBtn').innerText=t('retry');
   updateWindUI();
 }
-function showMsg(txt,long){ let m=document.getElementById('msg'); m.innerText=txt; m.style.display='block'; setTimeout(()=>m.style.display='none',long?2600:1300); }
-function startGame(){
+function showMsg(txt,long){ var m=document.getElementById('msg'); m.innerText=txt; m.style.display='block'; setTimeout(function(){m.style.display='none';},long?3000:1300); }
+function showLevelBanner(){
+  showMsg(t('level')+' '+level+' ▶️', true);
+}
+function showTutorial(){
+  var el=document.getElementById('tutorialFinger');
+  if(!el) return;
+  if(level===1 && throws===0 && success===0){ el.style.display='block'; }
+  else { el.style.display='none'; }
+}
+function hideTutorial(){
+  var el=document.getElementById('tutorialFinger');
+  if(el) el.style.display='none';
+}
+function startGameFromLevel(startLv){
   try{
-    playerName=document.getElementById('playerName').value.trim()||"Player";
-    lang=document.getElementById('langSelect').value;
-    document.getElementById('startScreen').style.display='none';
+    saveName();
+    level=startLv; success=0; throws=0;
+    maxLives = 3;
+    lives = 3;
+    document.getElementById('startScreen').style.setProperty('display','none','important');
+    document.getElementById('levelsModal').style.display='none';
     game.style.display='block';
-    ensureAudio(); musicForLevel(); newWind(); updateUI();
+    ensureAudio(); musicForLevel(); newWind(); updateUI(); updateExitTexts();showLevelBanner();showTutorial();
   }catch(err){ alert('Error: '+err.message); }
 }
-let startBtn=document.getElementById('startBtn');
-startBtn.addEventListener('click', startGame);
-startBtn.addEventListener('touchend', function(e){ e.preventDefault(); startGame(); });
-document.getElementById('langSelect').addEventListener('change', (e)=>{ lang=e.target.value; document.getElementById('startBtn').innerText=T[lang].start; document.getElementById('startSub').innerText=T[lang].sub; });
+function startGame(){
+  try{
+    var inp=document.getElementById('playerName');
+    playerName=(inp && inp.value.trim()) || playerName || "Player";
+    saveName();
+    startLevelChoice=1;
+    startGameFromLevel(1);
+  }catch(err){ alert('Error: '+err.message); }
+}
+document.getElementById('startBtn').onclick=function(e){ if(e) e.preventDefault(); startGame(); };
 function startCharge(e){
-  if(gameOverShown) return;
-  if(e.target.closest('#musicBar') || e.target.closest('#topBar') || e.target.closest('#badgeModal') || e.target.closest('#gameOverModal') || e.target.closest('#windCircle') || e.target.closest('#roomWindow')) return;
-  if(flying || charging) return;
+  if(gameOverShown || badgeShown || exitShown) return;
+  if(Date.now() < (window.blockThrowUntil || 0)) return;
+  if(e.target.closest('#musicBar') || e.target.closest('#topBar') || e.target.closest('#badgePopup') || e.target.closest('#gameOverModal') || e.target.closest('#windCircle') || e.target.closest('#roomWindow') || e.target.closest('#exitMenuModal') || e.target.closest('#exitConfirmModal')) return;
+  if(flying || charging) return;hideTutorial();
   if(timer) clearInterval(timer);
   ensureAudio(); charging=true; document.getElementById('hint').style.display='none';
-  let speed=speedFor(level);
-  timer=setInterval(()=>{ power+=dir*speed; if(power>=100){power=100;dir=-1} if(power<=0){power=0;dir=1} setNeedle(power); },16);
+  var speed=speedFor(level);
+  try{ sndDrum.loop=false; sndDrum.currentTime=0; sndDrum.volume=0.8*gameVolume; sndDrum.play(); clearInterval(sndDrum._t); sndDrum.currentTime=0.15; sndDrum._t=setInterval(()=>{ if(sndDrum.currentTime>=3.70) sndDrum.currentTime=0.15; },30); }catch(err){}
+  timer=setInterval(function(){ power+=dir*speed; if(power>=100){power=100;dir=-1} if(power<=0){power=0;dir=1} setNeedle(power); },16);
 }
 function throwBottle(e){
-  if(gameOverShown) return;
-  if(e && (e.target.closest && (e.target.closest('#musicBar') || e.target.closest('#topBar') || e.target.closest('#badgeModal') || e.target.closest('#gameOverModal') || e.target.closest('#windCircle') || e.target.closest('#roomWindow')))) return;
+  if(gameOverShown || badgeShown || exitShown) return;
+  if(Date.now() < (window.blockThrowUntil || 0)) return;
+  if(e && (e.target.closest && (e.target.closest('#musicBar') || e.target.closest('#topBar') || e.target.closest('#badgePopup') || e.target.closest('#gameOverModal') || e.target.closest('#windCircle') || e.target.closest('#roomWindow') || e.target.closest('#exitMenuModal') || e.target.closest('#exitConfirmModal')))) return;
   if(!charging||flying) return; charging=false;
   if(timer){ clearInterval(timer); timer=null; }
-  flying=true; playThrow();
-  let hand=document.getElementById('hand'), bot=document.getElementById('bottle'), brk=document.getElementById('broken');
-  hand.style.display='none'; brk.style.display='none';
-  let startBottom=320, startLeft=50, endBottom=138, endLeft=50, peakBottom=500;
-  let duration=1100 - Math.min(level*40, 300);
-  let totalRotation=360 + level*180;
+  flying=true;
+  var hand=document.getElementById('hand'), bot=document.getElementById('bottle'), brk=document.getElementById('broken');
+  hand.style.display='block'; brk.style.display='none';
+  hand.src='hand-open.png';
+  hand.style.setProperty('transform-origin','0% 100%','important');
+  if(window.handT) clearTimeout(window.handT);
+  hand.style.setProperty('transition','none','important');
+  hand.style.setProperty('transform','rotate(0deg)','important');
+  void hand.offsetWidth;
+  hand.style.setProperty('transition','transform 0.3s ease','important');
+  hand.style.setProperty('transform','rotate(-22deg)','important');
+  window.handT=setTimeout(function(){ hand.style.setProperty('transform','rotate(0deg)','important'); }, 300);
+  var startBottom=650, startLeft=50, endBottom=320, endLeft=50, peakBottom=520;
+  var duration=1100 - Math.min(level*40, 300);
+  var totalRotation=1440;
   bot.style.display='block'; bot.style.transition='none';
+  bot.src='bottle.png';
   bot.style.bottom=startBottom+'px'; bot.style.left=startLeft+'%'; bot.style.transform='translateX(-50%) rotate(0deg)';
-  let g=greenFor(level);
-  let windPush = currentWindDir * currentWindPower * 1.2;
-  let effectivePower = power + windPush;
-  let ok=effectivePower>=g.min && effectivePower<=g.max;
-  let startTime=performance.now();
-  let safety=setTimeout(()=>{ if(flying && !gameOverShown){ forceReset(); updateUI(); } },2500);
+  var g=greenFor(level);
+  var windPush=currentWindDir*currentWindPower*1.2;
+  var effectivePower=power+windPush;
+  var ok=effectivePower>=g.min && effectivePower<=g.max;
+  var cymbalPlayed=false;
+  var startTime=performance.now();
+  var safety=setTimeout(function(){ if(flying && !gameOverShown){ forceReset(); updateUI(); } },2500);
   function animate(now){
-    let p=(now-startTime)/duration; if(p>1) p=1;
-    let ease = p<0.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
-    let curBottom = startBottom + (peakBottom-startBottom)*Math.sin(p*Math.PI) + (endBottom-startBottom)*p;
-    let windDrift = windPush * 0.8 * Math.sin(p*Math.PI);
-    let curLeft = startLeft + Math.sin(p*Math.PI)*4 + windDrift;
-    let rot = totalRotation * ease;
+    var p=(now-startTime)/duration; if(p>1) p=1;
+    var ease=p<0.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+    var curBottom=startBottom + (peakBottom-startBottom)*Math.sin(p*Math.PI) + (endBottom-startBottom)*p;
+    var windDrift=windPush*0.8*Math.sin(p*Math.PI);
+    var curLeft=startLeft + Math.sin(p*Math.PI)*4 + windDrift;
+    var rot=totalRotation*ease;
     bot.style.bottom=curBottom+'px'; bot.style.left=curLeft+'%'; bot.style.transform='translateX(-50%) rotate('+rot+'deg)';
+    if(p>0.85 && ok && !cymbalPlayed){ cymbalPlayed=true; try{ var c=document.getElementById('snd-cymbal'); if(c){c.volume=0.4*gameVolume; c.currentTime=0.12; c.play();} }catch(e){} }
     if(p<1){ requestAnimationFrame(animate); }
     else{
       clearTimeout(safety);
-      if(ok){ bot.style.bottom=endBottom+'px'; bot.style.left=(50+windDrift)+'%'; bot.style.transform='translateX(-50%) rotate(0deg)'; success++; throws++; playSuccess(); showMsg(t('perfect')); }
-      else{ bot.style.display='none'; brk.style.display='block'; throws++; lives--; playBreak(); showMsg(t('broken')); }
+      if(ok){ bot.style.bottom=endBottom+'px'; bot.style.left=(50+windDrift)+'%'; bot.style.transform='translateX(-50%) rotate(0deg)'; success++; throws++; try{ var c2=document.getElementById('snd-cymbal'); if(c2){c2.volume=0.4*gameVolume; c2.currentTime=0.12; c2.play();} }catch(e){} try{ var b2=document.getElementById('snd-bravo'); if(b2){b2.volume=gameVolume; b2.currentTime=0; b2.play();} }catch(e){}clearInterval(sndDrum._t); sndDrum.pause(); sndDrum.currentTime=0; showMsg(t('perfect')); }
+      else{
+        // النقطة 7: كسر زجاج واضح + crowd-oh معاً
+        var ohAudio = document.getElementById('snd-oh');
+        if(ohAudio){ try{ ohAudio.volume=gameVolume; ohAudio.currentTime=0; ohAudio.play(); }catch(e){} }
+        bot.style.display='none'; brk.style.display='block'; brk.src='bottle-broken.png'; brk.style.bottom='135px'; brk.style.left=(50+windDrift)+'%'; throws++; lives--;clearInterval(sndDrum._t); sndDrum.pause(); sndDrum.currentTime=0; playBreak(); showMsg(t('broken')); }
       power=0; setNeedle(50); updateUI();
-      setTimeout(()=>{
+      setTimeout(function(){
         bot.style.display='none'; brk.style.display='none'; hand.style.display='block';
+        hand.src='hand-closed.png';
         newWind();
         if(lives<=0){
           gameOverShown=true; flying=false; charging=false;
@@ -321,12 +988,23 @@ function throwBottle(e){
           document.getElementById('retryBtn').innerText=t('retry');
           document.getElementById('gameOverModal').style.display='flex';
         }
-        else if(success>=needFor(level)){ level++; success=0; throws=0; showMsg(t('well')+' '+playerName+'! 🎉',true); playApplause(); showConfetti(); musicForLevel(); if(level%3==1){ setTimeout(showBadge,1200); } newWind(); }
-        else if(throws>=10){ showMsg(t('tryAgain'),true); success=0; throws=0; }
+        else if(throws>=10){if(success>=needFor(level)){
+          if(level>=40){ showMsg('🏆 YOU ARE THE KING! You Finished All 40 Levels! 👑', true); playVictoryChime(); showConfetti(); success=0; throws=0; lives=maxLives; updateUI(); return; }
+                   level++; saveMaxLevel(level);
+          success=0; throws=0;
+          maxLives=3; lives=3;
+          showMsg(t('well')+' '+playerName+'! 🎉',true);
+                    setTimeout(function(){ showLevelBanner(); }, 3200);
+          playVictoryChime(); showConfetti(); musicForLevel(); newWind();
+setTimeout(function(){ checkBadge(level - 1, playerName); },3000);
+          } else {
+            showMsg(t('tryAgain'),true); success=0; throws=0; lives=maxLives;
+          }
+        }
         bot.style.bottom='320px'; bot.style.left='50%'; bot.style.transform='translateX(-50%) rotate(0deg)';
         if(lives>0){ flying=false; }
         updateUI();
-      },1100);
+      },650);
     }
   }
   requestAnimationFrame(animate);
@@ -335,7 +1013,18 @@ game.addEventListener('mousedown',startCharge);
 game.addEventListener('mouseup',throwBottle);
 game.addEventListener('touchstart',startCharge,{passive:true});
 game.addEventListener('touchend',throwBottle,{passive:true});
-game.addEventListener('mouseleave',()=>{ if(charging && !flying && !gameOverShown){ if(timer){ clearInterval(timer); timer=null; } charging=false; power=0; setNeedle(50); } });
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
+document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); return false; });
+document.querySelectorAll('img').forEach(function(im){ im.setAttribute('draggable','false'); });
 </script>
+<div id="adModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; text-align:center; padding-top:20px;">
+  <p style="color:white;">شاهد الفيديو كامل للحصول على قلب ❤️</p>
+  <video id="adVideo" width="90%" preload="auto" playsinline controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+  <br><br>
+  <button onclick="closeAd()">إغلاق</button>
+</div>
 </body>
 </html>
